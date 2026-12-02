@@ -1,0 +1,38 @@
+{
+  "settings": {
+    "subset": "subset_4305_8ef39b",
+    "image_size": 128,
+    "batch_size": 32,
+    "seed": 42,
+    "channels": [
+      32,
+      64,
+      128,
+      256
+    ],
+    "dropout": 0.3,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0005,
+    "epochs": 60,
+    "patience": 20
+  },
+  "class_names": [
+    "civilian",
+    "military",
+    "neither"
+  ],
+  "mean": [
+    0.5020695228762013,
+    0.5389595351266576,
+    0.5713361631197443
+  ],
+  "std": [
+    0.2296984757436233,
+    0.21765236965564574,
+    0.25000606832353
+  ],
+  "image_size": 128,
+  "best_epoch": 53,
+  "best_val_loss": 0.30060152913467514,
+  "finished": true
+}

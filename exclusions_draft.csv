@@ -1,0 +1,377 @@
+filename,split,label,reason,note
+0ad0aec8c72204a9df36dd704c0b30b1.jpg,test,military,no_object,
+28aedd7e15524dadccd76081c3c61bc1.jpg,test,military,no_object,
+77c8519716337e278ef575623942383f.jpg,test,military,no_object,
+c5bd5c07b7059525e01e17e2532d5377.jpg,test,military,no_object,
+f89db2761baa2d030f4bd5f45743ea74.jpg,test,military,no_object,
+0cd8dc60570e4a656eb2c4682f9f77c7.jpg,train,military,no_object,
+1656ebddf8eddfb99fbcc5dcde0b4039.jpg,train,military,no_object,
+3084b04c3e64b72dc35986c60b7fffc4.jpg,train,military,no_object,
+5229faaaa93c37dde0cf41302dfe1345.jpg,train,military,no_object,
+56c30d53ba1977737a441d4e994aea5c.jpg,train,military,no_object,
+59b3f0e4cb1940f0aaac8c0a5ba77e05.jpg,train,military,no_object,
+5fea42e49216eebe1867bf2c5e5b9a4b.jpg,train,military,no_object,
+7795c229953634fef709d9e9e51fc627.jpg,train,military,no_object,
+7d3d663f58c3a74a441b687dd6aef7ff.jpg,train,military,no_object,
+7f5d1b1fde0a503a81c5ea35e38139bf.jpg,train,military,no_object,
+98636e4b4b80f7e91c045d52068dbb15.jpg,train,military,no_object,
+a3559279f104c890a2834bed040452e6.jpg,train,military,no_object,
+a7e8c68ab77483e6016225e265257132.jpg,train,military,no_object,
+a9c6bc5daff0757c3dc6d68ce53ff2e0.jpg,train,military,no_object,
+b3f1ba01e5cbdbc6e829eb5094c70053.jpg,train,military,no_object,
+cf662127697f22f8ae45c7fa1ea54f09.jpg,train,military,no_object,
+d2f2306a91a4c9809aff31f90ef1a76b.jpg,train,military,no_object,
+e5c1c17d41e6935d7f8c678257eb9bbf.jpg,train,military,no_object,
+e900ba580bca3886df7b095ae5e81d75.jpg,train,military,no_object,
+fa5bb4456180f0dc1d80d8c1a78cc981.jpg,train,military,no_object,
+0d48cd1ca20f2c399dcba7035112d79a.jpg,val,military,no_object,
+55bde4444d09794d47296beeffd9b283.jpg,val,military,no_object,
+6dee4b441dbad911cb65359c97c07405.jpg,val,military,no_object,
+7817457b35df426c3a785db28aa3e756.jpg,val,military,no_object,
+7e3581ff86c12bf7e9f76a6c4089e9a5.jpg,val,military,no_object,
+1282ef9b2ce40101d16782ad230a5d91.jpg,test,military,not_photo,document
+2bed09d29d6eecf9bf1877530624261a.jpg,test,military,not_photo,document
+2e53bd047acb5e333d61d0703984beab.jpg,test,military,not_photo,diagram
+3aba03b8a5fbc3c3d62e4e3e31acb78f.jpg,test,military,not_photo,meme composite
+55b0f829d0c84533ec5981f1da92b361.jpg,test,military,not_photo,advertisement
+6bda967269bc88de568e0720604d6229.jpg,test,military,not_photo,silhouette graphic
+6bee3f53f11c5c06c4216f65c45d9cba.jpg,test,military,not_photo,advertisement
+6e0e8a31c842efc0d95763ff69eeae20.jpg,test,military,not_photo,document
+c0e6597789293ee5f19240b1512de39f.jpg,test,military,not_photo,collage
+cfadb84be41ca6b0a623bc54563b31c3.jpg,test,military,not_photo,poster
+eb93d9bbadf781464522acc03994b11c.jpg,test,military,not_photo,infographic
+01dfc1161077886eab0fcfa7dd73bae2.jpg,train,military,not_photo,text graphic
+023b32ea680c00d59c34f254b87400f6.jpg,train,military,not_photo,magazine page
+06e1a045924708851620c1366b0e813a.jpg,train,military,not_photo,magazine cover
+07190cc13d44dd5d3bb242b684837898.jpg,train,military,not_photo,comparison chart
+0bcacc66e11432e63b0728dc25949f74.jpg,train,military,not_photo,flyer
+0db493c6bc6f8d71de9c994760c7bfdf.jpg,train,military,not_photo,magazine page
+0ed39399589fdcc0b862b167e27ad0a1.jpg,train,military,not_photo,magazine cover
+11db376093c052ec685ca450b4c5c3e4.jpg,train,military,not_photo,photos of printed photos
+128d172188e2b90cba6610ef6cda0261.jpg,train,military,not_photo,magazine page
+146dad450544f43b8073ca0688372a1b.jpg,train,military,not_photo,infographic
+1a59341636687c2030d2927c2b6897bd.jpg,train,military,not_photo,magazine cover
+1c32e3094163151d9ce3f0f99554dfeb.jpg,train,military,not_photo,book page
+1cce331f0b948e685dbebd94c11f894f.jpg,train,military,not_photo,film strip collage
+20d5a7c7f849fd093b6b5189b56788e1.jpg,train,military,not_photo,comparison chart
+22dd667ff8df697a54f153c24ff0176d.jpg,train,military,not_photo,book page
+25d51a02b412bdd83346b4726a763859.jpg,train,military,not_photo,magazine page
+2b59e8c26efe068492923fa855952850.jpg,train,military,not_photo,magazine page
+33cd225a8023d74be4e9e605f982755e.jpg,train,military,not_photo,flyer
+3618454e7b614fa5086dbf537dd64e18.jpg,train,military,not_photo,graphic
+3d615dcdd897af3cb281b4ac7e136105.jpg,train,military,not_photo,text graphic
+3db2e537cac97cfaf13809c9b14dccf5.jpg,train,military,not_photo,magazine cover
+431b224611b9cd858f73c1025aee6910.jpg,train,military,not_photo,collage with caption
+45a314843472a14e80e2efe665b118d1.jpg,train,military,not_photo,web page
+4c981941ebc3ec16a41e715c5d0c5b07.jpg,train,military,not_photo,magazine cover
+4f7e250ad2afe9309af5bfed1e47b8a1.jpg,train,military,not_photo,comparison chart
+507e0adff875510d8e637b5059f4db49.jpg,train,military,not_photo,document collage
+50bfffff3e1f9791456e439f9573057d.jpg,train,military,not_photo,annotated figure
+57963f3b4d36fc8855ff4a7b0e2c7a78.jpg,train,military,not_photo,advertisement
+588a0b2b89726e8a8f7bfb86bc733ae8.jpg,train,military,not_photo,side-by-side renders
+6ed6aa5820edd49c5f92964391400687.jpg,train,military,not_photo,labeled render
+71de45a21fb8f57068ad8a90511f4cbf.jpg,train,military,not_photo,collage
+7b1b7842b97932af69efb1d786bcbefc.jpg,train,military,not_photo,collage
+859481b562add75444cfb3cfd43e7ad9.jpg,train,military,not_photo,illustration
+88ba06a5a4bbfadcf606167da18d98d9.jpg,train,military,not_photo,collage
+8de57105a54f3155b398041310f7a7c0.jpg,train,military,not_photo,greeting card
+9316884c15ec166438ddcdf3dd8a8d60.jpg,train,military,not_photo,spec sheet
+9b1dbb31c4553560872c9a135658eb6e.jpg,train,military,not_photo,slide
+9c81a6553b8c2d2eebd2fec604a7ab61.jpg,train,military,not_photo,side-by-side collage
+9dee3087087b2ad899eb21b314dffb39.jpg,train,military,not_photo,political poster
+9eabf3751b290553b4a4cd61bb22d16b.jpg,train,military,not_photo,artwork
+a0bbc27ef45c8910ace13cf2f5edd695.jpg,train,military,not_photo,two stacked photos
+a4797f2211967557b28e81ba493b338a.jpg,train,military,not_photo,calendar
+abf58f35162ae36d801226e65e937fa3.jpg,train,military,not_photo,magazine cover
+b8cf3cd564ff211dc7cff3c7bc17bdf5.jpg,train,military,not_photo,framed graphic
+bec70598d5f5613d6c4fd7a593a060ba.jpg,train,military,not_photo,magazine cover
+c1944c2e974e86b2d28de75ee4ff30ec.jpg,train,military,not_photo,chart
+c9117cf42d7c0ab6b681dc7b91a4401f.jpg,train,military,not_photo,collage with text
+d2b60fa060f17604b973569449003222.jpg,train,military,not_photo,brochure
+d73150c4bfd75feabd0933e540f003ae.jpg,train,military,not_photo,two stacked photos
+d825ca80c15ee1f5ac80c1699ead6c12.jpg,train,military,not_photo,book cover
+e88a77ee01c9711589a94fd6ef3313b2.jpg,train,military,not_photo,render
+eeb9f88a32270903bc037ca247e0618b.jpg,train,military,not_photo,side-by-side figure
+f0c59a5c8bd66e91371926c0ba34f44d.jpg,train,military,not_photo,newspaper
+f1421b30ac1581fd3ad55c8e7e65c345.jpg,train,military,not_photo,brochure
+f199b6f3433f083a73a2d905735900bf.jpg,train,military,not_photo,edited composite
+f33c88e773c63558de01566809b71f80.jpg,train,military,not_photo,text graphic
+f97d14c540833cee5c7d6e890b693d3c.jpg,train,military,not_photo,artwork
+57ed92c68c9f5d40b01689f5fd0e0612.jpg,val,military,not_photo,infographic
+778cb09118fe2d2f469a15d19a7593b1.jpg,val,military,not_photo,box art
+810b229fe27f492747a016b216b14061.jpg,val,military,not_photo,advertisement
+8f6c23ef6466cf81df00b724bcdf5656.jpg,val,military,not_photo,article page
+97f89a28f9f683c7f85b4e20e911e889.jpg,val,military,not_photo,brochure
+1b1860fdc92353079d1555d68a392b1f.jpg,train,military,part_only,
+5408a831605cae2633335c5f3e1e5f3e.jpg,train,military,part_only,
+7219f012ee65fe8ca2ae49f6fe8e08a8.jpg,train,military,part_only,wing surface
+7ef799ab1e5b9c50b90b9edaa62157ef.jpg,train,military,part_only,cockpit interior
+99caeb55bc5b92f7fcafd47fe397cd1b.jpg,train,military,part_only,tail fin
+baeb71ebb5ef6607d22f3b382271d2c0.jpg,train,military,part_only,cockpit section
+cd1659b5aac08ec32d4c42e03fb4eca9.jpg,train,military,part_only,
+2998271f4907bd66d8437c71b44d330b.jpg,val,military,part_only,
+06053efe4aa48fae19ce0571ed93a602.jpg,test,military,satellite,
+0c15934c802fd5193e1b527541a44fdb.jpg,test,military,satellite,
+15736886f6a49fedc9f682defd3dafdc.jpg,test,military,satellite,
+4452da65ab35b9de2b51f631dc5c5f8b.jpg,test,military,satellite,
+4f78957463fd55ea0f22843c0b6c17fb.jpg,test,military,satellite,
+885df7c588c981d64f9e9871aeb6b576.jpg,test,military,satellite,
+9235f36d513e41e74557a3e929797565.jpg,test,military,satellite,
+a39a836b1463756d0e747763cef804ef.jpg,test,military,satellite,
+bc1211f1ad1812c13401137a87f835e7.jpg,test,military,satellite,
+ca4d240d95228220d4c6e707984700e1.jpg,test,military,satellite,
+dfe3f947e2f46a47de0963e1185d4db2.jpg,test,military,satellite,
+e98053d047a638861dd034418df33ed9.jpg,test,military,satellite,
+fdb841ba983f4cea82de0735471d557a.jpg,test,military,satellite,
+00dbf446df88db63a3e3ab1726536615.jpg,train,military,satellite,
+0363f38561f14887ef48f2a9ebf2c156.jpg,train,military,satellite,
+058c9ad8c26bca3552824a07c7494227.jpg,train,military,satellite,
+060ca0586da64b7ad0cfe4ee929e8f4f.jpg,train,military,satellite,
+1410df3fece1b061a3d58f5caf31d72a.jpg,train,military,satellite,
+15dfce2804d36196c5d5570cd2d73e02.jpg,train,military,satellite,
+16b52a00a576d2b67c082b7f507c24a2.jpg,train,military,satellite,
+176a97b71a4542df452d21a5800fb4b7.jpg,train,military,satellite,
+1af83d38a5a6e82d3693e895627368c2.jpg,train,military,satellite,
+1b0d6ded38942194199c9abf53f7e7a9.jpg,train,military,satellite,
+1d221553e81a8de4bd1bd1da8f6b5339.jpg,train,military,satellite,
+1dae813e37f8c243ae65e24816744ccd.jpg,train,military,satellite,
+1de65a2474587f709db611d750f89281.jpg,train,military,satellite,
+1f2e8cc9653a7e8c6ea983cf45bcc293.jpg,train,military,satellite,
+21ab07d47961c2f32a7ef0bc0bbe9ba6.jpg,train,military,satellite,
+246cbd2ee04250486d490a95d467d0cb.jpg,train,military,satellite,
+24bed53c799091c0c856f72c57f51c91.jpg,train,military,satellite,
+2678d2d68f062992703e48b29b737031.jpg,train,military,satellite,
+2b7e35aff245f34e3ace05eeebc92c41.jpg,train,military,satellite,
+2baa604592671711f827079b83394c9e.jpg,train,military,satellite,
+2ce589670399900887dfec4f9bd0b295.jpg,train,military,satellite,
+2d1e308dee11b27b33e398f323bd4092.jpg,train,military,satellite,
+2d3beb7d7f7fa0d34dd1fd7397b2ab8f.jpg,train,military,satellite,
+33eeeff265c7631034a90bb509d23554.jpg,train,military,satellite,
+367de422f31e3a3344e10941b7a60f3d.jpg,train,military,satellite,
+36f056ebe27b0fd478646d27b81a40c5.jpg,train,military,satellite,
+3f428000dcf43742918ee7270d7f1feb.jpg,train,military,satellite,
+3fc4f89366b6066e82f90ec301531f11.jpg,train,military,satellite,
+403470f6f86b82354b75f72db639557d.jpg,train,military,satellite,
+472b9ae30c17bc3d9ebb5861d92f4e4d.jpg,train,military,satellite,
+47b4392f387f23ad9bf0a9ff9abd28ec.jpg,train,military,satellite,
+4e060f03e8508eb3fc9be262894120bf.jpg,train,military,satellite,
+4ee1788722401cb55a9e9807f06c4822.jpg,train,military,satellite,
+542bd74adbee6d62d0d5d7209479e32d.jpg,train,military,satellite,
+58c61f3f212764ac4cb24823e9191241.jpg,train,military,satellite,
+5ac571097cf5419b6abad30bb3ecbdce.jpg,train,military,satellite,
+5e53c6f87060b696888a5755a5716548.jpg,train,military,satellite,
+5f7b2449149a0eb59345c2f7bf2387c4.jpg,train,military,satellite,
+603752776dc9654bd5d92728c933403a.jpg,train,military,satellite,
+61b179f62e9ee8539e497b14b9d88960.jpg,train,military,satellite,
+69d83b992756c9d5b7aaff98416890b7.jpg,train,military,satellite,
+6d297379d53f2e4f6c18901005aa311a.jpg,train,military,satellite,
+6eacf3ff824bc0fd2103dd9071e6843d.jpg,train,military,satellite,
+6fce79abf16c89b1a4fac99906b0caf9.jpg,train,military,satellite,
+7049b46510aec040ffb051f74d21087f.jpg,train,military,satellite,
+73f706e22c0907c05827a2f4a3c4e062.jpg,train,military,satellite,
+7487211cc6e0fe7183429f388787a46b.jpg,train,military,satellite,
+7a98e94ac71438fe4ed49a87098badb2.jpg,train,military,satellite,
+7d039c951eb8d13d4f18b6ce7ec54c70.jpg,train,military,satellite,
+7e92d3a6a15be09b3f73c045fafe9614.jpg,train,military,satellite,
+7f00d4390d7e2da402e3af694e5ac3f2.jpg,train,military,satellite,map app screenshot
+7f492ef59516fa5abe2bd32d4432d287.jpg,train,military,satellite,
+808ecfe2f81982402b87b65be998c7da.jpg,train,military,satellite,
+8189839afc9c520c08765647d432182f.jpg,train,military,satellite,
+845473004738dac21e41fdd4efc55a74.jpg,train,military,satellite,
+84e70aa04d0b98b1d37229a5decc87b5.jpg,train,military,satellite,
+97d8bb6683d1017fd12b6ef55e2cd2aa.jpg,train,military,satellite,
+97ed90f8a9fed0a0b611ff05a69bff64.jpg,train,military,satellite,
+9aa65f505d07e77b4a5763b950b6a6ee.jpg,train,military,satellite,
+9d0d429062a826e524e9e2aa7df42081.jpg,train,military,satellite,
+9e859d12762307f52aa48c7bbce6b987.jpg,train,military,satellite,
+a05eb73a33e5435176400a94cb0385e7.jpg,train,military,satellite,
+a1b6e1ba4f02b691ac22da81f8d94afa.jpg,train,military,satellite,
+a462ab018e9b496424233520763c178d.jpg,train,military,satellite,
+a7d87bfb408d2432980e832f717a5626.jpg,train,military,satellite,
+a9df948856d0669cf6d66b88cb9172cc.jpg,train,military,satellite,
+ab294f35c96326ecec7bf0c32de7835a.jpg,train,military,satellite,
+aba6d3bf318ce1e5eeefb950fe4d6ad2.jpg,train,military,satellite,
+ae2c911f7a0c7aa275a0457d1ce5fd49.jpg,train,military,satellite,
+b2c1d2eefab93b0b329c2104f496b0f1.jpg,train,military,satellite,
+b2f4c6f9f61d84c5cd0d6d8fdbcc52cf.jpg,train,military,satellite,
+b3809e387c520136da89c4c8d4e83d26.jpg,train,military,satellite,
+bc8ed903dc62b6cd4ec70f49daea9ac4.jpg,train,military,satellite,
+c114494050a8845e080333d79f96c9aa.jpg,train,military,satellite,
+c39e1e81d1ed70a62057e7f9c275fb6e.jpg,train,military,satellite,
+c500ee25d1c3fa1a7daec31ed5464725.jpg,train,military,satellite,
+cdaa01bf402e1b31022f3c7265092f72.jpg,train,military,satellite,
+d315d49eb17100aa08ba8c3f565edf94.jpg,train,military,satellite,
+d48e08450af4a99a6c2653f7c1ab0091.jpg,train,military,satellite,
+d79ce10a148fc1e2d241d9507c0f9ff1.jpg,train,military,satellite,
+d830b98cc859a9f146ce8aa344681567.jpg,train,military,satellite,
+d9275102428e121783ae0d8648a88bd6.jpg,train,military,satellite,
+db231636eca182e53b7a76e45346ae19.jpg,train,military,satellite,
+dbc71ec24b3cda4bc9d0717c31ba4fea.jpg,train,military,satellite,
+dd6b138092db09fd76bd158d015280a8.jpg,train,military,satellite,
+de6074648df628ba17cd1a7f2b8e3fb3.jpg,train,military,satellite,
+e2d0f92c89acd729a4c7e132d9e63e61.jpg,train,military,satellite,map app screenshot
+e9c563e72ca1f9693a07eaba1611cd72.jpg,train,military,satellite,
+ea533001cfe39d6ceb89b1a3ea645261.jpg,train,military,satellite,
+ecaea23518dfa63ae3d60cc21079d3ef.jpg,train,military,satellite,
+ef03dd8f25906c9faa0a99a50d8c558d.jpg,train,military,satellite,
+f64c6607e6ea272172ce4456a5814800.jpg,train,military,satellite,
+f8e6440dd94500e10f37a3c415620067.jpg,train,military,satellite,
+fb5559716180147664f3ac61d183739c.jpg,train,military,satellite,
+feec8dc94204dc7203674e7d5ac2ce23.jpg,train,military,satellite,
+0a2b21ec855be2267bce9bddf95778b6.jpg,val,military,satellite,
+1f27d5771ac4a482f9adb396b1ba571d.jpg,val,military,satellite,
+20e9dd6e6c3d2f8370287b1d7a3d875f.jpg,val,military,satellite,
+2ac0d8965b4ef4bf066c7b722fa0e876.jpg,val,military,satellite,
+49bc31bf09bbf3cc6b2f20a9551dd5dd.jpg,val,military,satellite,
+5250476bca517ab6d1fe46f80a5f162a.jpg,val,military,satellite,
+7a155862902ed590f336a317e113a7d1.jpg,val,military,satellite,
+840c7492c549b92b3196309f43186079.jpg,val,military,satellite,
+8e3126e405dbf6fc98d318742f913a7f.jpg,val,military,satellite,
+8ffd9c59289081a53cde90f615b01844.jpg,val,military,satellite,
+a151ecbc6e011e1dd36954ad04e54cb8.jpg,val,military,satellite,
+a380b4d48bb33da0bf9e6363a220b7e9.jpg,val,military,satellite,
+acf74d0dd5f1a058f0cc5223fc0e021a.jpg,val,military,satellite,
+10fe9caf027d223b9877e3c0e1eb7e5b.jpg,test,military,screenshot,map app
+1a7dff126f30e32e3ead89d0ab38d2bf.jpg,test,military,screenshot,TV captions
+395a6900bdf2179c54760d3cdc19c8e4.jpg,test,military,screenshot,caption graphic
+65ab89b9d216dfe797d6fb2ddd4efcd5.jpg,test,military,screenshot,news caption
+8ea08fb536b01a23579c90f30a11dc43.jpg,test,military,screenshot,thermal overlay
+a815dde7534c274133e154dd8e9669b0.jpg,test,military,screenshot,phone
+cb4365915438740e6d48dce4a0fcc794.jpg,test,military,screenshot,drone video overlay
+d87f945daec2bce5b2c99a6792c46a69.jpg,test,military,screenshot,thermal overlay caption
+040deeb7bda7c6b0f0571d9fa7b53a24.jpg,train,military,screenshot,social video
+07008e7a5e1265830874c0e9bb74e1fa.jpg,train,military,screenshot,TV captions
+077583147440f529868eed269092ec18.jpg,train,military,screenshot,map app
+0a62a07d612287b5ef1b7b55a2999a04.jpg,train,military,screenshot,surveillance overlay
+0fec392d079d85f5e15e4928f879c17d.jpg,train,military,screenshot,phone app
+1608ef0dad335dd3329aff5dd833c902.jpg,train,military,screenshot,video captions
+1a8efb4eae79689d70de575330962bbc.jpg,train,military,screenshot,software dialog
+28725b4fa7185c99791c187c8d15ff14.jpg,train,military,screenshot,annotated diagram
+2c37f53bb96e345299643b471415d48b.jpg,train,military,screenshot,social post
+2d592e43977ba360e815b4d9b252c3c4.jpg,train,military,screenshot,video thumbnail
+344a03d815ebe57d7797f7142d9712e8.jpg,train,military,screenshot,TV captions
+36d69e5ce2a7e4b1ab69d179929c6a93.jpg,train,military,screenshot,thermal video overlay
+3e2e5b385ea2774cb943a3b401d05040.jpg,train,military,screenshot,social video
+3f71fe103e04676fb44740defdb6e90d.jpg,train,military,screenshot,thermal video overlay
+40bb8b51d68ec789cc711a1c8bdd16f9.jpg,train,military,screenshot,TV captions
+45e88e1a0b9d76647858fe54a1035da2.jpg,train,military,screenshot,TV captions
+4d8687daa89457368d585536b04694d7.jpg,train,military,screenshot,flight tracker app
+50b4b5cf643b1cb8d973b06097454b25.jpg,train,military,screenshot,thermal video
+57258d345406b1a2adbe2bd2ea4c77f9.jpg,train,military,screenshot,large text overlay
+5ae02aa823b15bda8395077a5b763cec.jpg,train,military,screenshot,HUD video
+5b144840efe5a8a5e2a02aa6f3cca271.jpg,train,military,screenshot,social post
+607d288942c3718e327509dd719f2d43.jpg,train,military,screenshot,TV logo overhead
+61cbd386db20390e8a9b031db8eb0320.jpg,train,military,screenshot,thermal panels
+62c5676e147386d9dcc4a62fcfda76b0.jpg,train,military,screenshot,messaging app
+630256f3e471d2f7fcd02f87783ac7a2.jpg,train,military,screenshot,social media post
+764ac3207c3fa770734c2d965528a640.jpg,train,military,screenshot,annotated diagram
+7a51303fe800c0c1a3c98c370085ac34.jpg,train,military,screenshot,video player caption
+7d456506a10d780502ec8510baae76a4.jpg,train,military,screenshot,news graphic
+7fe0bc2ace59a6a5f8aaf69f1a829bd9.jpg,train,military,screenshot,messaging app
+a0d0bcb05e6990d9566b3605ccbc08f6.jpg,train,military,screenshot,captioned post
+a2a7d24bf80daaf1278eb2fab9543bdd.jpg,train,military,screenshot,HUD graphic
+a521bff2ed02b0a673d6c03a59e77486.jpg,train,military,screenshot,TV captions
+bb45407c720a48982f80670aae6ccd51.jpg,train,military,screenshot,video overlay
+c31894af719d5ae899e34b8cf5744c5e.jpg,train,military,screenshot,thermal overlay caption
+c55342d3002d11df96fc386976726dbe.jpg,train,military,screenshot,targeting video overlay
+c746cba404df94623ada760365d224eb.jpg,train,military,screenshot,website
+d2c28211505c73f06b28d5de72d0daec.jpg,train,military,screenshot,video overlay
+dd1733f012ad40d859399a9ddd9d19fc.jpg,train,military,screenshot,news web page
+de522ba03778d035c0a39e0aa6a52af1.jpg,train,military,screenshot,TV news captions
+e5579fd81895a11637e1f092540d6c59.jpg,train,military,screenshot,annotated diagram
+e619751c3e86c98ffa83db8db776a0da.jpg,train,military,screenshot,TV captions
+ee203a3f4ed19861eceb9757bdcb6889.jpg,train,military,screenshot,news caption
+f4a749e701096d6a87c6e0a5026af79f.jpg,train,military,screenshot,surveillance overlay
+f7ec10ad4141ba98761e568b70d9c5fe.jpg,train,military,screenshot,news graphic
+24d408ed46a622fd6a255361880e7893.jpg,val,military,screenshot,TV captions
+53bcf491e396a7e6d7c52f5acad2f286.jpg,train,military,toy_model,wind-tunnel model
+38fda037258f312232feb3ddad5d55e5.jpg,val,military,toy_model,scale models on table
+bg_birds_singleBirdinsky216.jpeg,test,neither,duplicate,same photo as bg_birds_singleBirdinsky86.jpeg
+bg_birds_singleBirdinsky246.jpeg,test,neither,duplicate,same photo as bg_birds_singleBirdinsky245.jpeg
+bg_birds_singleBirdinsky270.jpeg,test,neither,duplicate,same photo as bg_birds_singleBirdinsky271.jpeg
+bg_birds_singleBirdinsky345.jpeg,test,neither,duplicate,same photo as nei11 43
+bg_birds_singleBirdinsky72.jpeg,test,neither,duplicate,same photo as bg_birds_singleBirdinsky73.jpeg
+bg_birds_singleBirdinsky107.jpeg,train,neither,duplicate,same photo as bg_birds_singleBirdinsky100.jpeg
+bg_birds_singleBirdinsky122.jpeg,train,neither,duplicate,same photo as bg_birds_singleBirdinsky121.jpeg
+bg_birds_singleBirdinsky17.jpeg,train,neither,duplicate,same photo as bg_birds_singleBirdinsky11.jpeg
+bg_birds_singleBirdinsky196.jpeg,train,neither,duplicate,same photo as bg_birds_singleBirdinsky195.jpeg
+bg_birds_singleBirdinsky23.jpeg,train,neither,duplicate,same photo as bg_birds_singleBirdinsky22.jpeg
+bg_birds_singleBirdinsky320.jpeg,train,neither,duplicate,same photo as bg_birds_singleBirdinsky319.jpeg
+bg_birds_singleBirdinsky370.jpeg,train,neither,duplicate,same photo as bg_birds_singleBirdinsky369.jpeg
+bg_birds_singleBirdinsky69.jpeg,train,neither,duplicate,same photo as bg_birds_singleBirdinsky349.jpeg
+bg_birds_singleBirdinsky70.jpeg,train,neither,duplicate,same photo as bg_birds_singleBirdinsky350.jpeg
+bg_birds_singleBirdinsky79.jpeg,train,neither,duplicate,same photo as bg_birds_singleBirdinsky198.jpeg
+bg_birds_singleBirdinsky89.jpeg,train,neither,duplicate,same photo as bg_birds_singleBirdinsky88.jpeg
+bg_birds_singleBirdinsky98.jpeg,train,neither,duplicate,same photo as bg_birds_singleBirdinsky97.jpeg
+bg_birds_singleBirdinsky99.jpeg,train,neither,duplicate,same photo as bg_birds_singleBirdinsky106.jpeg
+bg_drones_104.JPEG,train,neither,duplicate,parking-lot video frame
+bg_drones_106.JPEG,train,neither,duplicate,parking-lot video frame
+bg_drones_108.JPEG,train,neither,duplicate,parking-lot video frame
+bg_drones_117.JPEG,train,neither,duplicate,parking-lot video frame
+bg_drones_137.JPEG,train,neither,duplicate,parking-lot video frame
+bg_drones_19.JPEG,train,neither,duplicate,parking-lot video frame
+bg_drones_245.JPEG,train,neither,duplicate,parking-lot video frame
+bg_drones_43.JPEG,train,neither,duplicate,parking-lot video frame
+bg_drones_48.JPEG,train,neither,duplicate,parking-lot video frame
+bg_drones_57.JPEG,train,neither,duplicate,parking-lot video frame
+bg_drones_7.JPEG,train,neither,duplicate,parking-lot video frame
+bg_drones_74.JPEG,train,neither,duplicate,same photo as bg_drones_114.JPEG
+bg_drones_77.JPEG,train,neither,duplicate,parking-lot video frame
+bg_drones_87.JPEG,train,neither,duplicate,same photo as bg_drones_103.JPEG
+bg_drones_90.JPEG,train,neither,duplicate,parking-lot video frame
+bg_drones_91.JPEG,train,neither,duplicate,parking-lot video frame
+bg_drones_93.JPEG,train,neither,duplicate,parking-lot video frame
+bg_drones_95.JPEG,train,neither,duplicate,parking-lot video frame
+bg_drones_singleDronesinsky16.jpeg,train,neither,duplicate,same photo as bg_drones_singleDronesinsky15.jpeg
+bg_drones_singleDronesinsky17.jpeg,train,neither,duplicate,same photo as bg_drones_singleDronesinsky15.jpeg
+bg_birds_singleBirdinsky221.jpeg,val,neither,duplicate,same photo as bg_birds_singleBirdinsky220.jpeg
+bg_drones_258.JPEG,val,neither,duplicate,same photo as bg_drones_103.JPEG
+bg_drones_foto14646.png,test,neither,no_object,
+bg_birds_singleBirdinsky252.jpeg,train,neither,no_object,
+bg_birds_singleBirdinsky253.jpeg,train,neither,no_object,
+bg_birds_singleBirdinsky286.jpeg,train,neither,no_object,
+bg_birds_singleBirdinsky309.jpeg,train,neither,no_object,
+bg_birds_singleBirdinsky356.jpeg,train,neither,no_object,
+bg_drones_102.JPEG,train,neither,no_object,
+bg_drones_119.JPEG,train,neither,no_object,
+bg_drones_127.JPEG,train,neither,no_object,
+bg_drones_164.JPEG,train,neither,no_object,
+bg_drones_172.JPEG,train,neither,no_object,
+bg_drones_190.JPEG,train,neither,no_object,
+bg_drones_207.JPEG,train,neither,no_object,
+bg_drones_231.JPEG,train,neither,no_object,
+bg_drones_246.JPEG,train,neither,no_object,
+bg_drones_262.JPEG,train,neither,no_object,
+bg_drones_267.JPEG,train,neither,no_object,
+bg_drones_32.JPEG,train,neither,no_object,
+bg_drones_62.JPEG,train,neither,no_object,
+bg_drones_foto07338.png,train,neither,no_object,
+bg_drones_foto07425.png,train,neither,no_object,
+bg_drones_foto07454.png,train,neither,no_object,
+bg_drones_foto14443.png,train,neither,no_object,
+bg_drones_foto14588.png,train,neither,no_object,
+bg_drones_foto14617.png,train,neither,no_object,
+bg_drones_foto14675.png,train,neither,no_object,
+bg_birds_singleBirdinsky171.jpeg,val,neither,no_object,
+bg_drones_35.JPEG,val,neither,no_object,
+bg_birds_singleBirdinsky116.jpeg,train,neither,not_photo,illustration
+bg_birds_singleBirdinsky209.jpeg,train,neither,not_photo,quote image
+bg_birds_singleBirdinsky215.jpeg,train,neither,not_photo,clip art
+bg_birds_singleBirdinsky256.jpeg,train,neither,not_photo,clip art
+bg_birds_singleBirdinsky28.jpeg,train,neither,not_photo,illustration
+bg_birds_singleBirdinsky295.jpeg,train,neither,not_photo,graphic
+bg_birds_singleBirdinsky324.jpeg,train,neither,not_photo,clip art
+bg_birds_singleBirdinsky342.png,train,neither,not_photo,clip art
+bg_birds_singleBirdinsky354.png,train,neither,not_photo,drawing
+bg_birds_singleBirdinsky367.jpeg,train,neither,not_photo,quote image
+bg_birds_singleBirdinsky373.jpeg,train,neither,not_photo,clip art
+bg_birds_singleBirdinsky381.jpeg,train,neither,not_photo,quote image
+bg_birds_singleBirdinsky384.jpeg,train,neither,not_photo,quote image
+bg_birds_singleBirdinsky41.jpeg,train,neither,not_photo,quote image
+bg_birds_singleBirdinsky60.jpeg,train,neither,not_photo,cartoon
+bg_birds_singleBirdinsky202.jpeg,val,neither,not_photo,illustration
+bg_drones_singleDronesinsky168.jpeg,val,neither,not_photo,3D render
+bg_drones_video18_665.JPEG,train,neither,screenshot,meme caption
+bg_drones_singleDronesinsky19.jpeg,train,neither,toy_model,RC helicopter
+bg_drones_singleDronesinsky20.jpeg,train,neither,toy_model,RC helicopter
+bg_drones_singleDronesinsky224.jpeg,train,neither,wrong_label,airliner in neither

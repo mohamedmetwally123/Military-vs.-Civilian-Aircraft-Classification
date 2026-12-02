@@ -6,7 +6,7 @@ The CSV lists, for every chosen image: its file path, its label, and its split.
 No images are copied - the CSV just points to the images in data/raw/dataset/.
 
 Usage:
-    1. Change the settings below if you want to.
+    1. Change the settings in config.py (section 2) if you want to.
     2. Run:  python make_subset.py
 """
 
@@ -16,34 +16,8 @@ import json
 import os
 import random
 
-# ---------------------------------------------------------------------------
-# Settings you may want to change
-# ---------------------------------------------------------------------------
-
-# How many images the subset should have in total (train + val + test)
-TOTAL = 4450
-
-# Where the unzipped dataset lives (it has train/, val/, test/ folders inside)
-RAW_DIR = "data/raw/dataset"
-
-# Where the subset CSV files are saved
-SUBSET_DIR = "data/subsets"
-
-# What fraction of the subset each class gets (should add up to 1)
-CLASS_WEIGHTS = {"military": 1840 / 4450, "civilian": 1840 / 4450, "neither": 770 / 4450}
-
-# What fraction of the subset goes to each split (should add up to 1)
-SPLIT_RATIOS = {"train": 0.8, "val": 0.1, "test": 0.1}
-
-# Random seed: change this number to get a different random pick of images
-SEED = 42
-
-# Skip the "aug_" military images (they are edited copies of other images)
-EXCLUDE_AUG = True
-
-# If a subset with these exact settings already exists, it is reused.
-# Set this to True to rebuild it anyway.
-FORCE_REBUILD = False
+# All settings (subset size, seed, class shares, ...) are in config.py, section 2
+import config
 
 IMAGE_EXTENSIONS = (".jpg", ".jpeg", ".png")
 
@@ -61,7 +35,7 @@ def get_label(filename):
     if name.startswith("bg_"):
         # bg_train_* / bg_test_* are satellite photos of airports -> not used
         return None
-    if EXCLUDE_AUG and name.startswith("aug_"):
+    if config.EXCLUDE_AUG and name.startswith("aug_"):
         return None
 
     # Every other image has a military aircraft in it
@@ -74,12 +48,12 @@ def get_label(filename):
 def collect_images():
     # images[("train", "military")] = [path1, path2, ...]
     images = {}
-    for split in SPLIT_RATIOS:
-        for label in CLASS_WEIGHTS:
+    for split in config.SPLIT_RATIOS:
+        for label in config.CLASS_WEIGHTS:
             images[(split, label)] = []
 
-    for split in SPLIT_RATIOS:
-        folder = os.path.join(RAW_DIR, split)
+    for split in config.SPLIT_RATIOS:
+        folder = os.path.join(config.RAW_DIR, split)
         # sorted() so the order is the same on every computer -> same random pick
         for filename in sorted(os.listdir(folder)):
             if not filename.lower().endswith(IMAGE_EXTENSIONS):
@@ -98,32 +72,50 @@ def collect_images():
 def make_subset():
     # All the settings that affect which images get picked
     settings = {
-        "total": TOTAL,
-        "seed": SEED,
-        "class_weights": CLASS_WEIGHTS,
-        "split_ratios": SPLIT_RATIOS,
-        "exclude_aug": EXCLUDE_AUG,
+        "total": config.SUBSET_TOTAL,
+        "seed": config.SEED,
+        "class_weights": config.CLASS_WEIGHTS,
+        "split_ratios": config.SPLIT_RATIOS,
+        "exclude_aug": config.EXCLUDE_AUG,
     }
+
+    # The civilian split (if used): read it, and add its fingerprint to the settings,
+    # so a different split file gives a different subset file name
+    civilian_rows = None
+    num_images = config.SUBSET_TOTAL
+    if config.CIVILIAN_SPLIT_CSV:
+        with open(config.CIVILIAN_SPLIT_CSV) as f:
+            split_text = f.read()
+        civilian_rows = [
+            {"filepath": os.path.join(config.RAW_DIR, "train", row["filename"]),
+             "label": "civilian", "split": row["split"]}
+            for row in csv.DictReader(split_text.splitlines())
+        ]
+        settings["civilian_split"] = hashlib.md5(split_text.encode()).hexdigest()
+        # Total number of images: the random civilian picks are replaced by the split file
+        num_civilian_picked = sum(round(config.SUBSET_TOTAL * config.CLASS_WEIGHTS["civilian"] * r)
+                                  for r in config.SPLIT_RATIOS.values())
+        num_images = config.SUBSET_TOTAL - num_civilian_picked + len(civilian_rows)
 
     # Turn the settings into a short code, e.g. "a1b2c3".
     # Same settings -> same code -> same file name.
     settings_text = json.dumps(settings, sort_keys=True)
     code = hashlib.md5(settings_text.encode()).hexdigest()[:6]
-    csv_path = os.path.join(SUBSET_DIR, f"subset_{TOTAL}_{code}.csv")
+    csv_path = os.path.join(config.SUBSET_DIR, f"subset_{num_images}_{code}.csv")
 
     # If this exact subset was already made, just reuse it
-    if os.path.exists(csv_path) and not FORCE_REBUILD:
+    if os.path.exists(csv_path) and not config.FORCE_REBUILD_SUBSET:
         print(f"Subset already exists: {csv_path}")
         return csv_path
 
     images = collect_images()
-    rng = random.Random(SEED)  # our own random generator, so results repeat
+    rng = random.Random(config.SEED)  # our own random generator, so results repeat
     rows = []
 
-    for split, split_ratio in SPLIT_RATIOS.items():
-        for label, class_weight in CLASS_WEIGHTS.items():
+    for split, split_ratio in config.SPLIT_RATIOS.items():
+        for label, class_weight in config.CLASS_WEIGHTS.items():
             # How many images we want for this (split, label)
-            wanted = round(TOTAL * class_weight * split_ratio)
+            wanted = round(config.SUBSET_TOTAL * class_weight * split_ratio)
             available = images[(split, label)]
 
             if wanted > len(available):
@@ -138,8 +130,18 @@ def make_subset():
 
             print(f"{split:5} {label:9} {wanted:5} images (of {len(available)} available)")
 
+    # Swap the random civilian picks for the civilian split file.
+    # (The civilian images are still picked above, only to keep the random
+    # generator in step: that way military and neither get exactly the same
+    # images as before.)
+    if civilian_rows is not None:
+        rows = [row for row in rows if row["label"] != "civilian"] + civilian_rows
+        for split in config.SPLIT_RATIOS:
+            count = sum(1 for row in civilian_rows if row["split"] == split)
+            print(f"{split:5} civilian  {count:5} images (from {config.CIVILIAN_SPLIT_CSV}, replace the picks above)")
+
     # Save the CSV
-    os.makedirs(SUBSET_DIR, exist_ok=True)
+    os.makedirs(config.SUBSET_DIR, exist_ok=True)
     with open(csv_path, "w", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=["filepath", "label", "split"])
         writer.writeheader()

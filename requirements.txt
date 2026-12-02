@@ -6,3 +6,4 @@ ipykernel
 torch
 torchvision
 scikit-learn
+transformers

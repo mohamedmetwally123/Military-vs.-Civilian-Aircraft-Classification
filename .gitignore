@@ -1,3 +1,6 @@
 data/
 .venv/
 .DS_Store
+
+# Grad-CAM pictures: large and can be made again from the model
+runs/*/gradcam/

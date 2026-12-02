@@ -79,7 +79,7 @@ dataset/
 | test | 184 | 170 | 77 | 431 |
 
 - The **folders** decide each photo's split and class. To remove a photo, delete it; to move it, move it.
-  After such a change, set `FORCE_REPROCESS = True` and `FORCE_RETRAIN = True` in `config.py` once.
+  After such a change, set `FORCE_REPROCESS = True` and `FORCE_RETRAIN = True` in `config.py`, run the notebook once (it crops the photos again from scratch and trains a new model), then set both back to `False`. The new model replaces the old one in the same `runs/` folder: copy that folder first to keep it.
 - The photos are the **originals** (not cropped or resized), so the crop and the image size can still be changed.
 - **The civilian photos have their own split.** In the original dataset, every civilian photo in val/ and test/
   is an exact copy of one in train/, so the model would have been tested on photos it trained on. The 1,695

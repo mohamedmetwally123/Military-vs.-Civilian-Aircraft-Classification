@@ -24,6 +24,7 @@ Usage:
 
 import csv
 import os
+import shutil
 
 from PIL import Image
 
@@ -124,6 +125,12 @@ def preprocess():
     # The object boxes (only needed when cropping)
     boxes = read_boxes() if config.CROP_TO_OBJECT else {}
 
+    # FORCE_REPROCESS: start from an empty folder, so photos deleted from dataset/ don't
+    # stay behind, and the old mean/std (mean_std.json) is computed again
+    if os.path.exists(out_dir):
+        shutil.rmtree(out_dir)
+        print(f"Deleted the old {out_dir} (FORCE_REPROCESS is True)")
+
     # Every photo in dataset/<split>/<class>/ (sorted, so the order is the same everywhere)
     photos = []
     for split in SPLITS:
@@ -162,7 +169,8 @@ def preprocess():
         print(f"WARNING: {len(no_box)} photos have no box in boxes.csv, so they were NOT cropped "
               f"(whole photo used): {', '.join(no_box[:10])}{' ...' if len(no_box) > 10 else ''}\n"
               f"To crop them too: run `python find_boxes.py` to add their boxes, "
-              f"then set FORCE_REPROCESS = True in config.py once and run this step again.")
+              f"then set FORCE_REPROCESS and FORCE_RETRAIN to True in config.py, run the notebook once, "
+              f"and set both back to False.")
     return out_dir
 
 

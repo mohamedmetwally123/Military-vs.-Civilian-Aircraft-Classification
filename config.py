@@ -182,10 +182,12 @@ UNSURE_BELOW = 0.60
 
 # =============================================================================
 # 7. REDO SWITCHES: normally all False.
-# Everything is saved and reused. Set one to True (once) to make that step again anyway,
-# e.g. after deleting or moving photos in dataset/, or after changing the CODE of a step.
+# Everything is saved and reused. Set one to True to make that step again anyway, run the notebook
+# once, then set it back to False (otherwise it is redone on every run).
+# After deleting, moving or adding photos in dataset/: set FORCE_REPROCESS and FORCE_RETRAIN to True.
+# (The new model replaces the old one in the same runs/ folder: copy that folder first to keep it.)
 # =============================================================================
 
-FORCE_REPROCESS = False         # cut + crop + resize the photos again   (section 4)
+FORCE_REPROCESS = False         # delete the processed photos and make them again from dataset/ (section 4)
 FORCE_RECOMPUTE_STATS = False   # compute the mean/std of the training photos again (section 6.2)
 FORCE_RETRAIN = False           # train again even if this model was already trained (section 8)

@@ -95,4 +95,4 @@ the box, with some room around it.
 (posters, satellite views, toys, wrong labels, duplicates, ...). `cleaning/exclusions_draft.csv` lists the
 376 military and bird/drone photos of the subset that a review flagged under those rules (none civilian).
 **None of them were removed**: `dataset/` still contains them. To remove them, delete those photos from
-`dataset/` (and set `FORCE_REPROCESS` and `FORCE_RETRAIN` to `True` in `config.py` once).
+`dataset/`, then set `FORCE_REPROCESS = True` and `FORCE_RETRAIN = True` in `config.py`, run the notebook once (it crops the photos again from scratch and trains a new model), then set both back to `False`. The new model replaces the old one in the same `runs/` folder: copy that folder first to keep it.

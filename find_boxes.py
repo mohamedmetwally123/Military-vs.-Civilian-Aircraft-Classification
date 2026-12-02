@@ -16,7 +16,8 @@ is used: the class always comes from the photo's folder.
 Usage (from the project folder):
     pip install transformers        (once; the rest of the project doesn't need it)
     python find_boxes.py
-Then set FORCE_REPROCESS = True in config.py once, so the photos are cropped with the new boxes.
+Then set FORCE_REPROCESS and FORCE_RETRAIN to True in config.py, run the notebook once (the photos are
+cropped with the new boxes and a new model is trained), and set both back to False.
 """
 
 import csv
@@ -161,7 +162,8 @@ def find_boxes():
                   flush=True)
 
     print(f"Saved {boxes_path()} ({len(boxes)} boxes).")
-    print("Now set FORCE_REPROCESS = True in config.py once, so the photos are cropped with the new boxes.")
+    print("Now set FORCE_REPROCESS and FORCE_RETRAIN to True in config.py, run the notebook once "
+          "(new crops + a new model), then set both back to False.")
 
 
 if __name__ == "__main__":

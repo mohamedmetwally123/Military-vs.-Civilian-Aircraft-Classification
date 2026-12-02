@@ -1,136 +1,60 @@
 """
 config.py
 
-ALL the settings of the project, in one place, in the order the pipeline runs:
+ALL the settings of the project, in one place, in the order the notebook uses them:
 
-    1. Data          where the dataset comes from and where files are saved
-    2. Subset        which photos are used                      (make_subset.py)
-    3. Civilian split how the civilian photos are split          (split_civilian.py)
-    4. Detection     finding the object in every photo           (detect_objects.py)
-    5. Preprocessing cropping and resizing the photos            (preprocess.py)
-    6. Loading       how the notebook feeds the photos to the CNN
-    7. Model         the CNN's size
-    8. Training      how the CNN learns
-    9. Plots/checks  how many pictures the notebook shows (does not change the model)
-   10. Rebuild switches (normally all False)
+    1. Folders       where the photos are and where results are saved
+    2. Preprocessing cropping and resizing the photos   (preprocess.py, notebook section 4)
+                     + the object boxes it crops around  (find_boxes.py)
+    3. Loading       how the photos are fed to the CNN   (notebook section 6)
+    4. Model         the CNN's size                      (notebook section 7)
+    5. Training      how the CNN learns                  (notebook section 8)
+    6. Plots/checks  how many pictures the notebook shows (does not change the model)
+    7. Redo switches normally all False
 
 MOST PEOPLE ONLY CHANGE THESE:
     CROP_TO_OBJECT       crop around the aircraft/bird/drone (True) or use the whole photo (False)
     EPOCHS               how long to train
     NEITHER_LOSS_WEIGHT  how much the bird/drone photos count in training
-    BUNDLED_CHECKPOINT   which saved model to load for the original 4450 subset
 
 After changing a setting: in the notebook, run the first code cell again (it reloads this file).
 
-You never lose work by changing a setting: subsets, processed images and trained models are
-saved in folders named after their settings. Change a setting back and the old one is reused.
+You never lose work by changing a setting: processed photos and trained models are saved in
+folders named after their settings. Change a setting back and the old one is reused.
+
+(The settings used to BUILD dataset/ are in the scripts in tools/, see tools/README.md.)
 """
 
 # =============================================================================
-# 1. DATA: where the dataset comes from and where files are saved
+# 1. FOLDERS
 # =============================================================================
 
-# The Hugging Face dataset the photos come from
-HF_REPO = "Ahnuf/Military_Aircraft_Detection_Classification_Image_Dataset"
+# The project's dataset (in the repo): the original photos in <split>/<class>/ folders,
+# plus boxes.csv (the object box of every photo, used for cropping).
+# The folders decide each photo's split and class: move a photo to move it.
+DATASET_DIR = "dataset"
 
-# The zip file inside that dataset (about 2.9 GB)
-ZIP_NAME = "dataset.zip"
-
-# Folder the zip file is downloaded to
-DOWNLOAD_DIR = "data/raw"
-
-# Folder the zip file is unzipped to (it has train/, val/, test/ folders inside)
-RAW_DIR = "data/raw/dataset"
-
-# Subset lists (CSV files) made by make_subset.py
-SUBSET_DIR = "data/subsets"
-
-# Object boxes found by detect_objects.py (one CSV per subset)
-BOXES_DIR = "data/boxes"
-
-# Processed (cropped + resized) photos made by preprocess.py, one folder per subset and crop setting
-PROCESSED_DIR = "data/processed"
+# Processed (cut + cropped + resized) photos made by preprocess.py, one folder per crop setting
+PROCESSED_DIR = "processed_data"
 
 # Trained models, one folder per combination of settings (with the plots of that model)
 RUNS_DIR = "runs"
 
 
 # =============================================================================
-# 2. SUBSET: which photos are used (make_subset.py)
-# The subset is only a list (CSV): file path, class and split of every photo.
-# Changing any setting here makes a NEW subset (new file name); the old one is kept.
-# =============================================================================
-
-# How many photos are picked in total (train + val + test), BEFORE the civilian photos are
-# swapped for the civilian split (see CIVILIAN_SPLIT_CSV). With the split the subset has 4305.
-SUBSET_TOTAL = 4450
-
-# Share of the subset each class gets (adds up to 1).
-# Birds/drones ("neither") get less because the dataset has only 770 of them.
-CLASS_WEIGHTS = {"military": 1840 / 4450, "civilian": 1840 / 4450, "neither": 770 / 4450}
-
-# Share of the photos in each split (adds up to 1). Also used by split_civilian.py.
-SPLIT_RATIOS = {"train": 0.8, "val": 0.1, "test": 0.1}
-
-# Random seed: the same seed gives exactly the same photos every time, on every computer.
-# Used for picking the subset, splitting the civilian photos and shuffling during training.
-SEED = 42
-
-# True = skip the "aug_" military photos (they are edited copies of other photos)
-EXCLUDE_AUG = True
-
-# The civilian split made by split_civilian.py.
-# Why: in the original dataset every civilian photo in val/ and test/ is an exact copy of one in
-# train/, so the model would be tested on photos it trained on. This file splits the 1,695
-# different civilian photos so each one is in only one split.
-# None = pick civilian photos the old way (copies included; only to reproduce old results).
-CIVILIAN_SPLIT_CSV = "splits/civilian_split.csv"
-
-
-# =============================================================================
-# 3. CIVILIAN SPLIT (split_civilian.py; only run by hand, its result is CIVILIAN_SPLIT_CSV)
-# =============================================================================
-
-# Photos listed in this file are left out of the civilian split (data cleaning).
-# None = leave nothing out.
-EXCLUSIONS_CSV = "exclusions_draft.csv"
-
-
-# =============================================================================
-# 4. OBJECT DETECTION (detect_objects.py)
-# Finds the aircraft / bird / drone in every photo, so it can be cropped around.
-# Slow (about 50 minutes for 4,305 photos), so the boxes are saved and reused.
-# =============================================================================
-
-# The pretrained detector (Grounding DINO: finds whatever the prompt names).
-# Downloaded once from Hugging Face, about 700 MB. Needs `pip install transformers`.
-DETECTOR_MODEL = "IDEA-Research/grounding-dino-tiny"
-
-# What the detector looks for: lowercase, each item ending with a period.
-# The same prompt is used for every photo; only the box is used, never the detector's label.
-DETECTOR_PROMPT = "airplane. helicopter. bird. drone."
-
-# Boxes the detector is less sure about than this (0-1) are ignored.
-# If no box is left, the whole photo is used.
-DETECTOR_MIN_SCORE = 0.3
-
-# None = detect every photo. A number (e.g. 20) = only the first few, to time it.
-DETECTOR_LIMIT = None
-
-
-# =============================================================================
-# 5. PREPROCESSING (preprocess.py)
+# 2. PREPROCESSING (preprocess.py, notebook section 4)
 # Every photo: cut off the bottom strip -> crop around the object -> resize -> save.
-# The crop settings are part of the folder name (e.g. subset_4305_8ef39b_cropped_p30_m20),
+# The crop settings are part of the folder name (e.g. dataset_cropped_p30_m20),
 # so a different crop gets its own folder and its own trained model.
 # =============================================================================
 
 # Fraction of the photo's height cut off the bottom (removes the watermark strip).
-# Also used by detect_objects.py, so the boxes match the cut photo.
+# The boxes in dataset/boxes.csv are measured on the photo AFTER this cut (find_boxes.py uses
+# this same value), so if you change it, make the boxes again (delete boxes.csv, run find_boxes.py).
 CROP_BOTTOM = 0.04
 
-# True = crop every photo to a square around its aircraft / bird / drone, so the model learns
-#        from the object, not from the background (needs the boxes from detect_objects.py).
+# True = crop every photo to a square around its aircraft / bird / drone (box from
+#        dataset/boxes.csv), so the model learns from the object, not from the background.
 # False = keep the whole photo.
 CROP_TO_OBJECT = True
 
@@ -146,9 +70,26 @@ MIN_CROP_FRACTION = 0.2
 # The CNN may use a smaller size (IMAGE_SIZE below); this is the size of the files.
 PROCESSED_IMAGE_SIZE = 224
 
+# --- The object boxes (find_boxes.py) ---
+# dataset/boxes.csv (in the repo) already has a box for every photo. find_boxes.py is only
+# needed if boxes.csv is missing, or for photos added to dataset/ later: it finds the box of
+# every photo that doesn't have one yet. Needs `pip install transformers`.
+
+# The pretrained detector (Grounding DINO: finds whatever the prompt names).
+# Downloaded once from Hugging Face, about 700 MB.
+DETECTOR_MODEL = "IDEA-Research/grounding-dino-tiny"
+
+# What the detector looks for: lowercase, each item ending with a period.
+# Only the box is used, never the detector's guess of what the object is.
+DETECTOR_PROMPT = "airplane. helicopter. bird. drone."
+
+# Boxes the detector is less sure about than this (0-1) are ignored.
+# If no box is left, the box is the whole photo (marked fallback = True in boxes.csv).
+DETECTOR_MIN_SCORE = 0.3
+
 
 # =============================================================================
-# 6. LOADING THE DATA (notebook section 6)
+# 3. LOADING THE DATA (notebook section 6)
 # =============================================================================
 
 # Size (width = height, in pixels) the CNN sees. The files stay PROCESSED_IMAGE_SIZE;
@@ -162,9 +103,12 @@ BATCH_SIZE = 32
 # (helper processes can't use code defined in the notebook: they hang or crash).
 NUM_WORKERS = 0
 
+# Random seed: the same shuffle order and the same starting weights on every run
+SEED = 42
+
 
 # =============================================================================
-# 7. MODEL (notebook section 7)
+# 4. MODEL (notebook section 7)
 # Changing these trains a new model (the old one is kept).
 # =============================================================================
 
@@ -176,7 +120,7 @@ DROPOUT = 0.3
 
 
 # =============================================================================
-# 8. TRAINING (notebook section 8)
+# 5. TRAINING (notebook section 8)
 # Changing these trains a new model (the old one is kept).
 # =============================================================================
 
@@ -197,13 +141,9 @@ PATIENCE = 20
 # 2.0 = twice as much (helps when birds/drones are mistaken for military).
 NEITHER_LOSS_WEIGHT = 1.0
 
-# Which saved model to load for the ORIGINAL 4450 subset (ignored for any other subset):
-# "unweighted_finetuned", "accuracy_finetuned" or "baseline" (= the normal training run)
-BUNDLED_CHECKPOINT = "unweighted_finetuned"
-
 
 # =============================================================================
-# 9. PLOTS AND CHECKS: how much the notebook shows. They do NOT change the model.
+# 6. PLOTS AND CHECKS: how much the notebook shows. They do NOT change the model.
 # =============================================================================
 
 # Section 5: sample photos shown per class
@@ -241,13 +181,11 @@ UNSURE_BELOW = 0.60
 
 
 # =============================================================================
-# 10. REBUILD SWITCHES: normally all False.
+# 7. REDO SWITCHES: normally all False.
 # Everything is saved and reused. Set one to True (once) to make that step again anyway,
-# e.g. after changing the CODE of that step (a code change doesn't change the folder name).
+# e.g. after deleting or moving photos in dataset/, or after changing the CODE of a step.
 # =============================================================================
 
-FORCE_REBUILD_SUBSET = False    # make the subset CSV again              (make_subset.py)
-FORCE_REDETECT = False          # find the object boxes again, ~50 min   (detect_objects.py)
-FORCE_REPROCESS = False         # crop + resize the photos again         (preprocess.py)
+FORCE_REPROCESS = False         # cut + crop + resize the photos again   (section 4)
 FORCE_RECOMPUTE_STATS = False   # compute the mean/std of the training photos again (section 6.2)
 FORCE_RETRAIN = False           # train again even if this model was already trained (section 8)

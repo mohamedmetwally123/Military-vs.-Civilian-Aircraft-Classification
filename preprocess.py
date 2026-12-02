@@ -1,23 +1,25 @@
 """
 preprocess.py
 
-Takes the images listed in a subset CSV (made by make_subset.py),
-crops off the watermark strip at the bottom, crops around the object
-(if CROP_TO_OBJECT is on), resizes them, and saves them into folders like this:
+Prepares the photos in dataset/ for training. For every photo it:
+    1. cuts off the bottom strip (watermark),
+    2. crops a square around the aircraft / bird / drone (if CROP_TO_OBJECT is on;
+       the box comes from dataset/boxes.csv),
+    3. resizes it and saves it, in the same <split>/<class>/ folders:
 
-    data/processed/<folder name>/train/military/...
-    data/processed/<folder name>/train/civilian/...
-    data/processed/<folder name>/train/neither/...
+    processed_data/<folder name>/train/military/...
+    processed_data/<folder name>/train/civilian/...
+    processed_data/<folder name>/train/neither/...
     (same for val/ and test/)
 
-The folder name is the subset's name, plus the crop settings when cropping, e.g.
-    subset_4305_8ef39b                   (whole photos)
-    subset_4305_8ef39b_cropped_p30_m20   (cropped, CROP_PADDING 0.3, MIN_CROP_FRACTION 0.2)
+The folder name is the dataset's name, plus the crop settings when cropping, e.g.
+    dataset                   (whole photos)
+    dataset_cropped_p30_m20   (cropped, CROP_PADDING 0.3, MIN_CROP_FRACTION 0.2)
 so every crop setting gets its own folder (and the notebook trains a separate model for it).
 
 Usage:
     1. Change the settings in config.py (section 5) if you want to.
-    2. Run:  python preprocess.py     (processes the subset that config.py describes)
+    2. Run:  python preprocess.py
 """
 
 import csv
@@ -28,17 +30,36 @@ from PIL import Image
 # All settings (crop, image size, ...) are in config.py, section 5
 import config
 
+SPLITS = ["train", "val", "test"]
+IMAGE_EXTENSIONS = (".jpg", ".jpeg", ".png")
+
 
 # ---------------------------------------------------------------------------
 # The output folder's name
 # ---------------------------------------------------------------------------
-def processed_folder_name(subset_csv):
-    """subset_4305_8ef39b, or subset_4305_8ef39b_cropped_p30_m20 when cropping."""
-    name = os.path.splitext(os.path.basename(subset_csv))[0]
+def processed_folder_name():
+    """dataset, or dataset_cropped_p30_m20 when cropping."""
+    name = os.path.basename(os.path.normpath(config.DATASET_DIR))
     if config.CROP_TO_OBJECT:
         # p = padding in %, m = minimum crop size in % of the shorter side
         name += f"_cropped_p{round(config.CROP_PADDING * 100)}_m{round(config.MIN_CROP_FRACTION * 100)}"
     return name
+
+
+def read_boxes():
+    """{file name: (x0, y0, x1, y1)} from dataset/boxes.csv. Stops with a clear message if it's missing."""
+    boxes_csv = os.path.join(config.DATASET_DIR, "boxes.csv")
+    if not os.path.exists(boxes_csv):
+        raise SystemExit(
+            f"{boxes_csv} is missing, so the photos can't be cropped around the object.\n"
+            "Either:\n"
+            "  - make the boxes:   pip install transformers\n"
+            "                      python find_boxes.py        (about 50 minutes for 4,305 photos)\n"
+            "  - or don't crop:    set CROP_TO_OBJECT = False in config.py"
+        )
+    with open(boxes_csv) as f:
+        return {b["filename"]: tuple(float(b[k]) for k in ("x0", "y0", "x1", "y1"))
+                for b in csv.DictReader(f)}
 
 
 # ---------------------------------------------------------------------------
@@ -89,51 +110,64 @@ def process_image(in_path, out_path, box=None):
 
 
 # ---------------------------------------------------------------------------
-# Process every image in the subset CSV
+# Process every photo in dataset/
 # ---------------------------------------------------------------------------
-def preprocess(subset_csv):
-    # subset_csv: which subset CSV to process (from make_subset.make_subset())
+def preprocess():
+    # Output folder, e.g. processed_data/dataset_cropped_p30_m20
+    out_dir = os.path.join(config.PROCESSED_DIR, processed_folder_name())
 
-    # Output folder, e.g. data/processed/subset_4305_8ef39b_cropped_p30_m20
-    out_dir = os.path.join(config.PROCESSED_DIR, processed_folder_name(subset_csv))
-
-    # If this subset was already processed with these settings, don't do it again
+    # If the photos were already processed with these settings, don't do it again
     if os.path.exists(out_dir) and not config.FORCE_REPROCESS:
         print(f"Already processed: {out_dir}")
         return out_dir
 
-    # Read the list of images from the CSV
-    with open(subset_csv) as f:
-        rows = list(csv.DictReader(f))
+    # The object boxes (only needed when cropping)
+    boxes = read_boxes() if config.CROP_TO_OBJECT else {}
 
-    # The object boxes (detected once, then reused from data/boxes/)
-    boxes = {}
-    if config.CROP_TO_OBJECT:
-        import detect_objects  # only needed when cropping
-        with open(detect_objects.detect_boxes(subset_csv)) as f:
-            for b in csv.DictReader(f):
-                boxes[b["filepath"]] = tuple(float(b[k]) for k in ("x0", "y0", "x1", "y1"))
+    # Every photo in dataset/<split>/<class>/ (sorted, so the order is the same everywhere)
+    photos = []
+    for split in SPLITS:
+        split_dir = os.path.join(config.DATASET_DIR, split)
+        for label in sorted(os.listdir(split_dir)):
+            if not os.path.isdir(os.path.join(split_dir, label)):
+                continue  # skip files like .DS_Store
+            for filename in sorted(os.listdir(os.path.join(split_dir, label))):
+                if filename.lower().endswith(IMAGE_EXTENSIONS):
+                    photos.append((split, label, filename))
 
-    for i, row in enumerate(rows):
-        # Folder for this image, e.g. data/processed/subset_4305_8ef39b/train/military
-        folder = os.path.join(out_dir, row["split"], row["label"])
+    no_box = []
+    for i, (split, label, filename) in enumerate(photos):
+        # Folder for this photo, e.g. processed_data/dataset_cropped_p30_m20/train/military
+        folder = os.path.join(out_dir, split, label)
         os.makedirs(folder, exist_ok=True)
 
+        # The photo's box. A photo without one (e.g. newly added) keeps the whole photo.
+        box = None
+        if config.CROP_TO_OBJECT:
+            box = boxes.get(filename)
+            if box is None:
+                no_box.append(filename)
+
         # Keep the original file name, but always save as .jpg
-        name = os.path.splitext(os.path.basename(row["filepath"]))[0] + ".jpg"
-        process_image(row["filepath"], os.path.join(folder, name), boxes.get(row["filepath"]))
+        name = os.path.splitext(filename)[0] + ".jpg"
+        process_image(os.path.join(config.DATASET_DIR, split, label, filename),
+                      os.path.join(folder, name), box)
 
-        # Show progress every 200 images
-        if (i + 1) % 200 == 0:
-            print(f"Processed {i + 1} / {len(rows)} images")
+        # Show progress every 500 photos
+        if (i + 1) % 500 == 0:
+            print(f"Processed {i + 1} / {len(photos)} photos")
 
-    print(f"Done. Saved {len(rows)} images to {out_dir}")
+    print(f"Done. Saved {len(photos)} photos to {out_dir}")
+    if no_box:
+        print(f"WARNING: {len(no_box)} photos have no box in boxes.csv, so they were NOT cropped "
+              f"(whole photo used): {', '.join(no_box[:10])}{' ...' if len(no_box) > 10 else ''}\n"
+              f"To crop them too: run `python find_boxes.py` to add their boxes, "
+              f"then set FORCE_REPROCESS = True in config.py once and run this step again.")
     return out_dir
 
 
 # ---------------------------------------------------------------------------
-# Run the script: process the subset that config.py describes
+# Run the script
 # ---------------------------------------------------------------------------
 if __name__ == "__main__":
-    import make_subset
-    preprocess(make_subset.make_subset())
+    preprocess()

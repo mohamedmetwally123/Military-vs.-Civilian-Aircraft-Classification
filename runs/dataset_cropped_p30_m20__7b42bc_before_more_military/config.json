@@ -1,0 +1,38 @@
+{
+  "settings": {
+    "subset": "dataset_cropped_p30_m20",
+    "image_size": 128,
+    "batch_size": 32,
+    "seed": 42,
+    "channels": [
+      32,
+      64,
+      128,
+      256
+    ],
+    "dropout": 0.3,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0005,
+    "epochs": 60,
+    "patience": 20
+  },
+  "class_names": [
+    "civilian",
+    "military",
+    "neither"
+  ],
+  "mean": [
+    0.5112864635536103,
+    0.5532766503628557,
+    0.5929900521518036
+  ],
+  "std": [
+    0.22688056827779157,
+    0.21524759119652875,
+    0.24869081054247888
+  ],
+  "image_size": 128,
+  "best_epoch": 51,
+  "best_val_loss": 0.3309961266209039,
+  "finished": true
+}

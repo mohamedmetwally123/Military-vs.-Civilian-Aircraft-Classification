@@ -9,3 +9,8 @@ data/
 
 # Grad-CAM pictures: large and can be made again from the model
 runs/*/gradcam/
+
+# Windows junk: download tags and temporary save files
+*:Zone.Identifier
+*.TMP
+*~RF*

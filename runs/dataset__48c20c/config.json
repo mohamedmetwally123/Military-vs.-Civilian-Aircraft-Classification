@@ -1,0 +1,38 @@
+{
+  "settings": {
+    "subset": "dataset",
+    "image_size": 128,
+    "batch_size": 32,
+    "seed": 42,
+    "channels": [
+      32,
+      64,
+      128,
+      256
+    ],
+    "dropout": 0.3,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0005,
+    "epochs": 100,
+    "patience": 20
+  },
+  "class_names": [
+    "civilian",
+    "military",
+    "neither"
+  ],
+  "mean": [
+    0.5044657829873185,
+    0.5542753018228693,
+    0.6028879127805935
+  ],
+  "std": [
+    0.2287234099228962,
+    0.21441616199323843,
+    0.2483084175676019
+  ],
+  "image_size": 128,
+  "best_epoch": 75,
+  "best_val_loss": 0.2230632168181399,
+  "finished": true
+}

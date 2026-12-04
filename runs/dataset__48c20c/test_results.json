@@ -1,0 +1,77 @@
+{
+  "test_accuracy": 0.8936170212765957,
+  "best_val_accuracy": 0.9212765957446809,
+  "class_names": [
+    "civilian",
+    "military",
+    "neither"
+  ],
+  "neither_subgroups": {
+    "birds": {
+      "recall": 0.8888888888888888,
+      "predictions": {
+        "civilian": 0,
+        "military": 3,
+        "neither": 24
+      }
+    },
+    "drones": {
+      "recall": 0.8333333333333334,
+      "predictions": {
+        "civilian": 1,
+        "military": 3,
+        "neither": 20
+      }
+    }
+  },
+  "confusion_matrix": [
+    [
+      158,
+      11,
+      1
+    ],
+    [
+      6,
+      176,
+      18
+    ],
+    [
+      1,
+      13,
+      86
+    ]
+  ],
+  "per_class": {
+    "civilian": {
+      "precision": 0.9575757575757575,
+      "recall": 0.9294117647058824,
+      "f1-score": 0.9432835820895522,
+      "support": 170.0
+    },
+    "military": {
+      "precision": 0.88,
+      "recall": 0.88,
+      "f1-score": 0.88,
+      "support": 200.0
+    },
+    "neither": {
+      "precision": 0.819047619047619,
+      "recall": 0.86,
+      "f1-score": 0.8390243902439024,
+      "support": 100.0
+    },
+    "accuracy": 0.8936170212765957,
+    "macro avg": {
+      "precision": 0.8855411255411255,
+      "recall": 0.8898039215686274,
+      "f1-score": 0.8874359907778181,
+      "support": 470.0
+    },
+    "weighted avg": {
+      "precision": 0.8950907248779589,
+      "recall": 0.8936170212765957,
+      "f1-score": 0.8941715914459873,
+      "support": 470.0
+    }
+  }
+}

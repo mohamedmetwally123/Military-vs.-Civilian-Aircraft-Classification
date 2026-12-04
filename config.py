@@ -126,13 +126,13 @@ DROPOUT = 0.3
 
 # Step size of each weight update (0.001 is the usual starting value for AdamW).
 # Too small = slow; too big = the loss jumps around.
-LEARNING_RATE = 1e-3
+LEARNING_RATE = 5e-4
 
 # L2 regularization: gently pulls the weights toward 0 so the model can't memorize
 WEIGHT_DECAY = 5e-4
 
 # The MAXIMUM number of passes over all training photos
-EPOCHS = 60
+EPOCHS = 100
 
 # Early stopping: stop if the val loss hasn't improved for this many epochs in a row
 PATIENCE = 20

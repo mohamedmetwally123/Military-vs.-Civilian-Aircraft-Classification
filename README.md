@@ -12,8 +12,8 @@ The photos are in this repo (`dataset/`): 4,693 photos, most of them picked from
 [Ahnuf/Military_Aircraft_Detection_Classification_Image_Dataset](https://huggingface.co/datasets/Ahnuf/Military_Aircraft_Detection_Classification_Image_Dataset)
 dataset on Hugging Face. Everything runs from one notebook, **`main.ipynb`**, and every setting is in **`config.py`**.
 
-**Result:** the CNN gets **93.0%** of the test photos right (437 of 470). A logistic regression on the raw pixels
-(the baseline) gets 71.3%, and always guessing the most common class gets 42.6%.
+**Result:** the CNN gets **93.0%** of the test photos right (437 of 470). The two baselines get less: a logistic regression
+on the raw pixels gets 71.3%, and always guessing the most common class gets 42.6%.
 
 ## Authors
 - Jarod Chan
@@ -146,22 +146,34 @@ The processed photos work the same way: every crop setting gets its own folder i
 
 All numbers are on the **470 test photos**, which were not used for training or for choosing the epoch.
 
-### The CNN vs. the baselines (notebook section 12)
+### Baselines: what the CNN is compared with (notebook section 12)
+
+To show that the CNN is worth it, we compare it with **two baseline models**: simpler approaches to the same problem,
+trained and tested on the **same cropped photos** and the **same train / val / test split**.
+
+| | Model | How it decides | Why it is a baseline |
+|---|---|---|---|
+| **Baseline 1** | **Most common class** | always answers `military`, the most common class in the training photos; it never looks at the photo | the score with **no learning at all**: any real model has to beat it |
+| **Baseline 2** | **Logistic regression on raw pixels** | shrinks each photo to 32 x 32, flattens it into 3,072 numbers (pixels x 3 colors), and learns one weight per number per class; the class with the highest weighted sum wins | a simple, established classifier **without convolutions**: it shows how far you get from the raw pixels alone |
+| **Our model** | **CNN** (`runs/dataset_cropped_p30_m20__726a04`) | four convolutional blocks learn its own features (edges → shapes → parts), then one linear layer gives the class scores | the AI agent of this project |
+
+The logistic regression's one setting, its regularization strength `C`, was chosen on val (`C = 0.001`), like the CNN's best epoch;
+the test photos were used once.
+
+**Test results (470 photos):**
 
 | Model | Test accuracy | Macro F1 | civilian recall | military recall | neither recall |
 |---|---|---|---|---|---|
-| Majority class (always `military`) | 42.6% (200 of 470) | 0.199 | 0% | 100% | 0% |
-| Logistic regression on raw pixels | 71.3% (335 of 470) | 0.681 | 83.5% | 74.0% | 45.0% |
-| **CNN** (`runs/dataset_cropped_p30_m20__726a04`) | **93.0% (437 of 470)** | **0.929** | **92.9%** | **94.5%** | **90.0%** |
+| Baseline 1: most common class (always `military`) | 42.6% (200 of 470) | 0.199 | 0% | 100% | 0% |
+| Baseline 2: logistic regression on raw pixels | 71.3% (335 of 470) | 0.681 | 83.5% | 74.0% | 45.0% |
+| **Our model: CNN** | **93.0% (437 of 470)** | **0.929** | **92.9%** | **94.5%** | **90.0%** |
 
-- **The baselines.** The majority class shows the score without any learning. The logistic regression is a simple, established
-  classifier: each photo is shrunk to 32 x 32 and flattened into 3,072 numbers, and it learns one weight per number per class.
-  Its regularization strength `C` was chosen on val (`C = 0.001`); the test photos were used once.
-- **The CNN fixes most of the baseline's mistakes:** 33 wrong instead of 135. Only 19 test photos are right for the baseline and
-  wrong for the CNN.
-- **The biggest gap is birds and drones** (90% vs. 45%): the baseline calls about half of them `military`. A bird and a jet are
-  both a small dark shape in a sky, and the baseline can only use fixed pixel positions and colors, not shapes.
-  The CNN's last layer is the same kind of linear classifier, so the difference comes from the features the convolutions learn.
+- **Both baselines are clearly beaten.** The logistic regression learns something (71.3% vs. 42.6% for no learning), and the CNN
+  fixes most of its mistakes: 33 wrong instead of 135. Only 19 test photos are right for the logistic regression and wrong for the CNN.
+- **The biggest gap is birds and drones** (90% vs. 45%): the logistic regression calls about half of them `military`. A bird and a jet are
+  both a small dark shape in a sky, and the logistic regression can only use fixed pixel positions and colors, not shapes.
+- **Why the CNN wins:** its last layer is the same kind of linear classifier as the logistic regression. The difference is what goes
+  into it: 256 features the convolutions learned, instead of raw pixels. So the gain comes from the convolutional feature extractor.
 
 CNN per class (section 11):
 

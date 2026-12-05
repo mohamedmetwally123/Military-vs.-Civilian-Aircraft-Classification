@@ -174,24 +174,68 @@ CNN per class (section 11):
 Its mistakes: 12 civilian called military, 5 military called civilian, 6 military called `neither`,
 and 10 birds/drones called military.
 
-### What the experiments changed
+### Experimental design: how we got to the final model
 
-| Run folder | Data | Settings | Best val accuracy | Test accuracy |
-|---|---|---|---|---|
-| `dataset__48c20c` | whole photos | learning rate 1e-3, 100 epochs | 92.1% | 89.4% (420 of 470) |
-| `dataset_cropped_p30_m20__97a9a4` | cropped | learning rate 1e-3, 100 epochs | 91.3% | 91.5% (430 of 470) |
-| **`dataset_cropped_p30_m20__726a04`** (default) | cropped | learning rate 5e-4, 100 epochs | 91.5% | **93.0% (437 of 470)** |
+The model was improved in four steps. Each step fixed the biggest problem of the step before. The first three models are kept
+in `runs/archive/`; each step changed the dataset, so their test photos differ and the numbers are compared per class, not as exact rivals.
 
-- **Cropping around the object** (same settings, first two rows): 89.4% → 91.5%. It helped birds and drones (86 → 90 of 100)
-  and military (176 → 182 of 200): without it the model often judged the photo by the sky and background.
-- **A lower learning rate** (last two rows): 91.5% → 93.0%, mostly fewer military photos called `neither` (13 → 6).
-- Older runs, on earlier versions of the dataset (different test photos, so not directly comparable with the table above), are kept in `runs/archive/`:
+**Step 1: the original split, whole photos** (`runs/archive/original_split`): **84.9%** test (366 of 431).
 
-| `runs/archive/` | Dataset | Photos | Test accuracy |
+| test | civilian | military | neither |
 |---|---|---|---|
-| `original_split` | after the civilian re-split, before the eye cleanup | whole | 84.9% (366 of 431) |
-| `original_split_cropped` | the same photos | cropped | 91.2% (393 of 431) |
-| `after_eye_cleanup` | after the eye cleanup, before the military rebalance | cropped | 88.5% (422 of 477) |
+| right | 159 of 170 (94%) | 158 of 184 (86%) | 49 of 77 (64%) |
+| main mistake | 11 called military | 19 called `neither` | 28 called military |
+
+Grad-CAM (section 10.3) showed the problem: the model had **memorized the scenes** and looked at the sky, the runway and the
+background instead of the aircraft. Birds and drones were the worst class, because their backgrounds look like the military photos'.
+
+**Step 2: crop around the object** (`runs/archive/original_split_cropped`): **91.2%** test (393 of 431). Same photos, but each one
+cropped to a square around the aircraft, bird or drone (box from a pretrained detector), so the scene is mostly gone.
+
+| test | civilian | military | neither |
+|---|---|---|---|
+| right | 160 of 170 (94%) | 164 of 184 (89%) | 69 of 77 (90%) |
+| main mistake | 10 called military | 13 called `neither` | 8 called military |
+
+Much better, especially for birds and drones (49 → 69 of 77). But the `neither` score **varied a lot between val and test**:
+60 of 77 (78%) on val vs. 69 of 77 (90%) on test. With only 77 photos per split, a handful of photos moved the score by 12 points,
+so we couldn't trust it.
+
+**Step 3: more `neither` photos and an eye cleanup** (`runs/archive/after_eye_cleanup`): **88.5%** test (422 of 477).
+We added bird and drone photos from outside the original dataset (including licensed drone photos), and reviewed the photos
+by eye with the rules in [`tools/cleaning/DATA_CLEANING_RULES.md`](tools/cleaning/DATA_CLEANING_RULES.md) (no posters, drawings, toys or wrong labels).
+
+| test | civilian | military | neither |
+|---|---|---|---|
+| right | 160 of 170 (94%) | 132 of 164 (80%) | 130 of 143 (91%) |
+| main mistake | 10 called military | 26 called `neither` | 13 called military |
+
+Civilian and `neither` were now good, with more `neither` test photos to measure them on. But **military dropped to 80%**:
+26 military aircraft were called `neither`, the most dangerous mistake (a real aircraft ignored).
+
+**Step 4: 2,000 military photos and a stricter cleanup** (`runs/dataset_cropped_p30_m20__726a04`, the final model): **93.0%** test (437 of 470).
+We needed high accuracy on military, so we raised the military photos to 2,000 (1,600 / 200 / 200) and cleaned more rigorously:
+we removed satellite images, aircraft that are far away or tiny, and photos with people, text or parachutes, and kept only photos of
+one large aircraft, so the model learns the aircraft and stops learning the scenes. For birds and drones we kept one photo per burst
+and per video, so near-identical frames can't be in both train and test. We also trained longer (100 epochs) with a lower learning rate (5e-4).
+
+| test | civilian | military | neither |
+|---|---|---|---|
+| right | 158 of 170 (93%) | 189 of 200 (94.5%) | 90 of 100 (90%) |
+| main mistake | 12 called military | 6 called `neither` | 10 called military |
+
+Military went from 80% to 94.5%, and military photos called `neither` dropped from 26 to 6, while civilian and `neither` stayed at about 90% or higher.
+
+**Checks on the final dataset** (same photos and test set, one setting changed at a time):
+
+| Run folder | Photos | Learning rate | Best val accuracy | Test accuracy |
+|---|---|---|---|---|
+| `dataset__48c20c` | whole | 1e-3 | 92.1% | 89.4% (420 of 470) |
+| `dataset_cropped_p30_m20__97a9a4` | cropped | 1e-3 | 91.3% | 91.5% (430 of 470) |
+| **`dataset_cropped_p30_m20__726a04`** (final) | cropped | 5e-4 | 91.5% | **93.0% (437 of 470)** |
+
+- **Cropping still helps on the clean data:** 89.4% → 91.5% (`neither` 86 → 90 of 100, military 176 → 182 of 200).
+- **The lower learning rate:** 91.5% → 93.0%, mostly fewer military photos called `neither` (13 → 6).
 
 Each folder in `runs/` has the learning curves, the val and test confusion matrices, and `test_results.json`;
 `runs/baseline_logistic_regression/` has the baseline's results, its confusion matrix next to the CNN's, and its weights drawn as pictures.
@@ -227,15 +271,14 @@ With the default `config.py`, Run All should show:
 
 ## Challenges encountered
 
-- **The model learned backgrounds.** Grad-CAM showed it often looked at the sky or the scene instead of the
-  aircraft. Cropping around the object (found with a pretrained detector) raised bird and drone accuracy from
-  49 of 77 to 69 of 77 on the original split (`runs/archive/original_split` vs. `original_split_cropped`).
+- **The model learned scenes, not aircraft** (step 1 above). Cropping around the object fixed most of it.
 - **Copies between the splits.** The original dataset's civilian val and test photos are copies of train photos,
   which made early civilian scores (and an early 89.7% test accuracy) look better than they were. The civilian
   photos were split again; bird bursts and video frames were deduplicated the same way.
-- **Few and messy bird and drone photos.** The `neither` class started with 616 training photos, compared with about 1,400 per
-  aircraft class, and many military photos were posters, groups of people or tiny aircraft. The photos were cleaned by eye and
-  rebalanced (2,000 military, 998 `neither`).
+- **Few and noisy `neither` photos.** With 77 per split, the `neither` score jumped between val and test (step 2), so photos
+  were added from outside the original dataset.
+- **Messy military photos.** Satellite views, far-away aircraft and photos of people taught the model scenes; the military photos
+  had to be reviewed by eye and refilled to 2,000 (step 4).
 - **Large airliners barely change when cropped**, so the background still affects the civilian mistakes.
 
 ## Team contributions

@@ -188,8 +188,13 @@ and 10 birds/drones called military.
 
 ### Experimental design: how we got to the final model
 
-The model was improved in four steps. Each step fixed the biggest problem of the step before. The first three models are kept
-in `runs/archive/`; each step changed the dataset, so their test photos differ and the numbers are compared per class, not as exact rivals.
+The model was improved in four steps. Each step fixed the biggest problem of the step before.
+
+> **About the first three models (`runs/archive/`):** they were trained on earlier versions of the dataset. The photos in `dataset/`
+> have changed since (photos added, removed and re-split), so these three models **can't be reproduced from this repo's current data**.
+> We kept them, with their saved results and plots, for comparison: they are the evidence for why the dataset had to be cleaned and
+> rebalanced. Because each step changed the photos, their test sets differ too, so compare them per class, not as exact rivals.
+> Only the final model (step 4) and the runs in "Checks on the final dataset" below use the current `dataset/`.
 
 **Step 1: the original split, whole photos** (`runs/archive/original_split`): **84.9%** test (366 of 431).
 

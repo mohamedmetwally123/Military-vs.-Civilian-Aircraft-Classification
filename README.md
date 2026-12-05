@@ -185,9 +185,13 @@ and 10 birds/drones called military.
 - **Cropping around the object** (same settings, first two rows): 89.4% → 91.5%. It helped birds and drones (86 → 90 of 100)
   and military (176 → 182 of 200): without it the model often judged the photo by the sky and background.
 - **A lower learning rate** (last two rows): 91.5% → 93.0%, mostly fewer military photos called `neither` (13 → 6).
-- Older runs, on the dataset **before** the cleaning and rebalancing (431 test photos, so not directly comparable), are kept for the record:
-  `dataset__b43e0c_before_cleanup` (whole photos, 84.9%), `dataset_cropped_p30_m20__7b42bc_before_cleanup` (cropped, 91.2%) and
-  `dataset_cropped_p30_m20__7b42bc_before_more_military` (cropped, 88.5%).
+- Older runs, on earlier versions of the dataset (different test photos, so not directly comparable with the table above), are kept in `runs/archive/`:
+
+| `runs/archive/` | Dataset | Photos | Test accuracy |
+|---|---|---|---|
+| `original_split` | after the civilian re-split, before the eye cleanup | whole | 84.9% (366 of 431) |
+| `original_split_cropped` | the same photos | cropped | 91.2% (393 of 431) |
+| `after_eye_cleanup` | after the eye cleanup, before the military rebalance | cropped | 88.5% (422 of 477) |
 
 Each folder in `runs/` has the learning curves, the val and test confusion matrices, and `test_results.json`;
 `runs/baseline_logistic_regression/` has the baseline's results, its confusion matrix next to the CNN's, and its weights drawn as pictures.
@@ -225,7 +229,7 @@ With the default `config.py`, Run All should show:
 
 - **The model learned backgrounds.** Grad-CAM showed it often looked at the sky or the scene instead of the
   aircraft. Cropping around the object (found with a pretrained detector) raised bird and drone accuracy from
-  49 of 77 to 69 of 77 on the old dataset (the `_before_cleanup` runs).
+  49 of 77 to 69 of 77 on the original split (`runs/archive/original_split` vs. `original_split_cropped`).
 - **Copies between the splits.** The original dataset's civilian val and test photos are copies of train photos,
   which made early civilian scores (and an early 89.7% test accuracy) look better than they were. The civilian
   photos were split again; bird bursts and video frames were deduplicated the same way.
@@ -263,7 +267,7 @@ With the default `config.py`, Run All should show:
 | `preprocess.py` | cuts, crops and resizes the photos in `dataset/` |
 | `find_boxes.py` | finds the object boxes for photos that don't have one (only if needed) |
 | `dataset/` | the 4,693 original photos in `<split>/<class>/` folders, plus `boxes.csv` |
-| `runs/` | the trained models (`best.pt`), their settings, history, plots and test results; `baseline_logistic_regression/` has the baseline's |
+| `runs/` | the trained models (`best.pt`), their settings, history, plots and test results; `baseline_logistic_regression/` has the baseline's, `archive/` the models on earlier versions of the dataset |
 | `processed_data/` | made by section 4 from `dataset/`. Not in git |
 | `tools/` | how `dataset/` was made from the original dataset, and the data-cleaning rules (not needed to use the project) |
 | `requirements.txt` | the Python packages to install |

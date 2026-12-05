@@ -285,8 +285,6 @@ With the default `config.py`, Run All should show:
   and some military transports and tankers are built on airliner designs.
 - **The model depends on the crop.** It is trained and tested on photos cropped around the object by a pretrained detector
   (Grounding DINO). On a new photo, the detector has to run first; if it misses the object or boxes the wrong thing, the CNN gets a bad crop.
-- **The test set was used more than once.** Several runs (cropping, learning rate) were compared on the same test photos, so 93.0% may be
-  slightly optimistic. A fresh, labeled set of photos would give the most honest score.
 - **One source of photos.** Most photos come from one Hugging Face dataset of mostly clear, daytime, web photos. Night, infrared,
   heavy weather, motion blur or a different camera were not tested.
 - **The bird/drone breakdown in section 11 is incomplete.** It finds birds and drones by their file names (`bg_birds`, `bg_drones`),

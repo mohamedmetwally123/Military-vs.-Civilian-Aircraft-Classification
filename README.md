@@ -8,9 +8,12 @@ A CNN, trained from scratch with PyTorch, that sorts aircraft photos into **3 cl
 | `civilian` | commercial airliners |
 | `neither` | birds and drones in the sky (no aircraft) |
 
-The photos are in this repo (`dataset/`): 4,305 photos picked from the
+The photos are in this repo (`dataset/`): 4,693 photos, most of them picked from the
 [Ahnuf/Military_Aircraft_Detection_Classification_Image_Dataset](https://huggingface.co/datasets/Ahnuf/Military_Aircraft_Detection_Classification_Image_Dataset)
 dataset on Hugging Face. Everything runs from one notebook, **`main.ipynb`**, and every setting is in **`config.py`**.
+
+**Result:** the CNN gets **93.0%** of the test photos right (437 of 470). A logistic regression on the raw pixels
+(the baseline) gets 71.3%, and always guessing the most common class gets 42.6%.
 
 ## Authors
 - Jarod Chan
@@ -32,7 +35,7 @@ The photos come with the clone, so there is nothing to download, and the trained
 
 ### What you need
 - **Python 3.9 or newer**
-- **About 1.5 GB of free disk space** (the repo with its photos is about 350 MB, plus the Python packages)
+- **About 2.5 GB of free disk space** (the clone with its photos and models is about 2 GB, plus the Python packages)
 - A GPU is optional. On an Apple Silicon Mac the notebook uses the Mac GPU (`mps`) automatically,
   with an NVIDIA GPU it uses `cuda`, otherwise it runs on the CPU (slower, but it works).
 
@@ -46,9 +49,18 @@ dataset/  (in the repo: the original photos + boxes.csv)
 processed_data/dataset_cropped_p30_m20/   (made on your computer, not in git)
    │  sections 5-8: load the photos → build the CNN → train it, or load the saved one
    ▼
-runs/dataset_cropped_p30_m20__7b42bc/     (the trained model + its plots and results)
+runs/dataset_cropped_p30_m20__726a04/     (the trained model + its plots and results)
    │  sections 9-11: mistakes, Grad-CAM heatmaps, final test
+   │  section 12: the baseline (logistic regression), compared with the CNN on the same test photos
+   ▼
+runs/baseline_logistic_regression/        (the baseline's results and plots)
 ```
+
+**The algorithm.** The CNN (section 7) has four convolutional blocks (3 x 3 convolution → batch normalization → ReLU →
+2 x 2 max pooling, with 32, 64, 128 and 256 filters), then global average pooling, dropout and one linear layer that gives
+the 3 class scores. It sees each photo at 128 x 128. It is trained with cross-entropy loss and backpropagation (AdamW),
+with random flips, rotations, crops and color changes on the training photos, and the epoch with the lowest validation
+loss is kept (early stopping).
 
 What happens when you click **Run All** the first time:
 
@@ -56,10 +68,11 @@ What happens when you click **Run All** the first time:
 |---|---|---|
 | 1. Imports and settings | loads every setting from `config.py` | seconds |
 | 2. The dataset | counts the photos in `dataset/` and the boxes in `boxes.csv` | seconds |
-| 4. Preprocess | cuts, crops and resizes the 4,305 photos into `processed_data/` | 1-2 minutes |
+| 4. Preprocess | cuts, crops and resizes the 4,693 photos into `processed_data/` | 1-2 minutes |
 | 6. Load data | computes the normalization numbers, builds the batches | about a minute |
 | 8. Train or load | **loads** the saved model (no training) | seconds |
-| 9-11 | mistakes, Grad-CAM heatmaps, test | a few minutes |
+| 9-11 | mistakes, Grad-CAM heatmaps, final test | a few minutes |
+| 12. Baseline | trains the logistic regression (5 values of `C`) and compares it with the CNN | about a minute |
 
 Later runs skip the preprocessing, because its result is saved.
 
@@ -74,9 +87,10 @@ dataset/
 
 | Split | military | civilian | neither (birds + drones) | total |
 |---|---|---|---|---|
-| train | 1,472 | 1,355 | 616 | 3,443 |
-| val | 184 | 170 | 77 | 431 |
-| test | 184 | 170 | 77 | 431 |
+| train | 1,600 | 1,355 | 798 | 3,753 |
+| val | 200 | 170 | 100 | 470 |
+| test | 200 | 170 | 100 | 470 |
+| **total** | **2,000** | **1,695** | **998** | **4,693** |
 
 - The **folders** decide each photo's split and class. To remove a photo, delete it; to move it, move it.
   After such a change, set `FORCE_REPROCESS = True` and `FORCE_RETRAIN = True` in `config.py`, run the notebook once (it crops the photos again from scratch and trains a new model), then set both back to `False`. The new model replaces the old one in the same `runs/` folder: copy that folder first to keep it.
@@ -84,12 +98,17 @@ dataset/
 - **The civilian photos have their own split.** In the original dataset, every civilian photo in val/ and test/
   is an exact copy of one in train/, so the model would have been tested on photos it trained on. The 1,695
   *different* civilian photos were split again, so no civilian photo is in two splits.
+- **The photos were cleaned by eye** with the rules in [`tools/cleaning/DATA_CLEANING_RULES.md`](tools/cleaning/DATA_CLEANING_RULES.md),
+  written before the review: no posters, drawings, satellite views, toys or wrong labels. Military photos were kept only if they show
+  one large aircraft (no people, text, parachutes or far-away shots), then refilled to 2,000 and checked for copies across the splits.
+  For birds and drones, only one photo of each bird burst and video was kept, so near-identical frames can't end up in train and test.
+  Extra licensed drone photos were added to `neither`.
 - **`boxes.csv`** was made once with Grounding DINO, a pretrained object detector (about 50 minutes).
   Only the box is used, never the detector's guess of the class. If `boxes.csv` is missing, or you add photos,
   run `python find_boxes.py` (needs `pip install transformers`): it finds the boxes of the photos that don't
   have one yet.
 
-How `dataset/` was built from the full 2.9 GB original (the subset, the civilian split, the boxes) is in
+How `dataset/` was first built from the full 2.9 GB original (the subset, the civilian split, the boxes) is in
 [`tools/README.md`](tools/README.md). You don't need it to use the project.
 
 ## Settings: `config.py`
@@ -106,89 +125,131 @@ The ones you are most likely to change:
 | `EPOCHS`, `LEARNING_RATE`, `PATIENCE` | how the CNN trains |
 | `NEITHER_LOSS_WEIGHT` | how much each bird/drone photo counts in training (e.g. `2.0` = twice) |
 | `IMAGE_SIZE` | the size the CNN sees (128; up to 224, the size of the processed files) |
+| `BASELINE_IMAGE_SIZE`, `BASELINE_C_VALUES` | the baseline's photo size (32) and the regularization strengths it tries |
 
 ### Does it train or load the model?
 Section 8 turns the data and the training settings into a short code and looks for that folder in `runs/`:
 
 - **Found and finished** → it **loads** the model. Section 8.2 prints `Finished model found: will LOAD it (no training)`.
-- **Not found** (different data or settings) → it **trains a new model** in a new folder. Older models are kept.
+- **Not found** (different settings) → it **trains a new model** in a new folder. Older models are kept.
 
-So `runs/dataset_cropped_p30_m20__7b42bc/` means: the cropped photos (30% padding, at least 20% of the photo),
-trained with the settings whose code is `7b42bc` (they are listed in that folder's `config.json`).
-Change a setting back, and the old model is loaded again. If you change the **code** without changing a
-setting, set `FORCE_RETRAIN = True` once. Unfinished training runs are deleted automatically.
+So `runs/dataset_cropped_p30_m20__726a04/` means: the cropped photos (30% padding, at least 20% of the photo),
+trained with the settings whose code is `726a04` (they are listed in that folder's `config.json`).
+Change a setting back, and the old model is loaded again. The code doesn't include the photos themselves, so after
+changing the photos (or the code) without changing a setting, set `FORCE_RETRAIN = True` once.
+Unfinished training runs are deleted automatically.
 
 The processed photos work the same way: every crop setting gets its own folder in `processed_data/`
 (e.g. `dataset_cropped_p30_m20`, or `dataset` for whole photos).
 
 ## Results
 
-Two models, trained with the same settings on the same photos; the only difference is the cropping.
+All numbers are on the **470 test photos**, which were not used for training or for choosing the epoch.
 
-| | Cropped (`runs/dataset_cropped_p30_m20__7b42bc`) | Whole photos (`runs/dataset__b43e0c`) |
-|---|---|---|
-| Best val accuracy | 88.6% | 87.0% |
-| **Test accuracy** | **91.2%** (393 of 431) | 84.9% (366 of 431) |
-| Civilian wrong | 10 of 170 (all called military) | 11 of 170 |
-| Military wrong | 20 of 184 (13 called neither, 7 civilian) | 26 of 184 |
-| Birds/drones wrong | 8 of 77 (all called military) | 28 of 77 |
-| Birds right | 34 of 38 | 23 of 38 |
-| Drones right | 35 of 39 | 26 of 39 |
+### The CNN vs. the baselines (notebook section 12)
 
-Cropping around the object mostly helped the birds and drones: without it the model often judged them by
-the sky and background around them. Each folder in `runs/` has the learning curves, the val and test
-confusion matrices, and `test_results.json`; the Grad-CAM pictures are saved to `gradcam/` when you run
-section 10 (they are not in git).
+| Model | Test accuracy | Macro F1 | civilian recall | military recall | neither recall |
+|---|---|---|---|---|---|
+| Majority class (always `military`) | 42.6% (200 of 470) | 0.199 | 0% | 100% | 0% |
+| Logistic regression on raw pixels | 71.3% (335 of 470) | 0.681 | 83.5% | 74.0% | 45.0% |
+| **CNN** (`runs/dataset_cropped_p30_m20__726a04`) | **93.0% (437 of 470)** | **0.929** | **92.9%** | **94.5%** | **90.0%** |
+
+- **The baselines.** The majority class shows the score without any learning. The logistic regression is a simple, established
+  classifier: each photo is shrunk to 32 x 32 and flattened into 3,072 numbers, and it learns one weight per number per class.
+  Its regularization strength `C` was chosen on val (`C = 0.001`); the test photos were used once.
+- **The CNN fixes most of the baseline's mistakes:** 33 wrong instead of 135. Only 19 test photos are right for the baseline and
+  wrong for the CNN.
+- **The biggest gap is birds and drones** (90% vs. 45%): the baseline calls about half of them `military`. A bird and a jet are
+  both a small dark shape in a sky, and the baseline can only use fixed pixel positions and colors, not shapes.
+  The CNN's last layer is the same kind of linear classifier, so the difference comes from the features the convolutions learn.
+
+CNN per class (section 11):
+
+| | precision | recall | F1 | test photos |
+|---|---|---|---|---|
+| civilian | 0.969 | 0.929 | 0.949 | 170 |
+| military | 0.896 | 0.945 | 0.920 | 200 |
+| neither | 0.938 | 0.900 | 0.918 | 100 |
+
+Its mistakes: 12 civilian called military, 5 military called civilian, 6 military called `neither`,
+and 10 birds/drones called military.
+
+### What the experiments changed
+
+| Run folder | Data | Settings | Best val accuracy | Test accuracy |
+|---|---|---|---|---|
+| `dataset__48c20c` | whole photos | learning rate 1e-3, 100 epochs | 92.1% | 89.4% (420 of 470) |
+| `dataset_cropped_p30_m20__97a9a4` | cropped | learning rate 1e-3, 100 epochs | 91.3% | 91.5% (430 of 470) |
+| **`dataset_cropped_p30_m20__726a04`** (default) | cropped | learning rate 5e-4, 100 epochs | 91.5% | **93.0% (437 of 470)** |
+
+- **Cropping around the object** (same settings, first two rows): 89.4% → 91.5%. It helped birds and drones (86 → 90 of 100)
+  and military (176 → 182 of 200): without it the model often judged the photo by the sky and background.
+- **A lower learning rate** (last two rows): 91.5% → 93.0%, mostly fewer military photos called `neither` (13 → 6).
+- Older runs, on the dataset **before** the cleaning and rebalancing (431 test photos, so not directly comparable), are kept for the record:
+  `dataset__b43e0c_before_cleanup` (whole photos, 84.9%), `dataset_cropped_p30_m20__7b42bc_before_cleanup` (cropped, 91.2%) and
+  `dataset_cropped_p30_m20__7b42bc_before_more_military` (cropped, 88.5%).
+
+Each folder in `runs/` has the learning curves, the val and test confusion matrices, and `test_results.json`;
+`runs/baseline_logistic_regression/` has the baseline's results, its confusion matrix next to the CNN's, and its weights drawn as pictures.
+The Grad-CAM pictures are saved to `gradcam/` when you run section 10 (they are not in git).
 
 ### Correctness checks
 With the default `config.py`, Run All should show:
 
 | Check | Expected result |
 |---|---|
-| Section 2: photo counts | train 1,472 / 1,355 / 616, val and test 184 / 170 / 77 (military / civilian / neither); 4,305 boxes |
-| Section 8.2 | `Finished model found: will LOAD it (no training)` for `runs/dataset_cropped_p30_m20__7b42bc` |
-| Section 11: test | 393 of 431 correct (91.2%); confusion-matrix diagonal 160 civilian, 164 military, 69 `neither`; 34 of 38 birds and 35 of 39 drones labeled `neither` |
+| Section 2: photo counts | train 1,600 / 1,355 / 798, val and test 200 / 170 / 100 (military / civilian / neither); 4,693 boxes. (On a Mac, a hidden `.DS_Store` file can add 1 to a count.) |
+| Section 8.2 | `Finished model found: will LOAD it (no training)` for `runs/dataset_cropped_p30_m20__726a04` |
+| Section 11: test | 437 of 470 correct (93.0%); confusion-matrix diagonal 158 civilian, 189 military, 90 `neither` |
+| Section 12: baseline | chosen `C = 0.001` (val 67.2%); test 71.3% for logistic regression, 42.6% for the majority class |
 
-The core algorithm in sections 6-8 batches the preprocessed RGB photos, extracts features with four
-convolutional blocks, and produces three class scores; cross-entropy and backpropagation update the CNN.
+## Limitations and failure cases
 
-## Team progress
+- **Birds and drones vs. military is still the main mistake.** 10 of the 100 `neither` test photos are called military, and 6 military
+  photos are called `neither`. Small, dark shapes against the sky (a distant jet, a bird, a quadcopter) look alike. The baseline has the
+  same weakness, much worse (48% of birds and drones called military).
+- **Civilian photos called military** (12 of 170). A large airliner fills the whole crop, so cropping removes little background,
+  and some military transports and tankers are built on airliner designs.
+- **The model depends on the crop.** It is trained and tested on photos cropped around the object by a pretrained detector
+  (Grounding DINO). On a new photo, the detector has to run first; if it misses the object or boxes the wrong thing, the CNN gets a bad crop.
+- **The test set was used more than once.** Several runs (cropping, learning rate) were compared on the same test photos, so 93.0% may be
+  slightly optimistic. A fresh, labeled set of photos would give the most honest score.
+- **One source of photos.** Most photos come from one Hugging Face dataset of mostly clear, daytime, web photos. Night, infrared,
+  heavy weather, motion blur or a different camera were not tested.
+- **The bird/drone breakdown in section 11 is incomplete.** It finds birds and drones by their file names (`bg_birds`, `bg_drones`),
+  which covers 51 of the 100 `neither` test photos; the photos added later have other names. The overall `neither` score (90 of 100) covers all of them.
+- **Tactical meaning.** A military aircraft called `neither` (6 of 200) is the most dangerous mistake: a real aircraft would be ignored.
+  A bird called military (10 of 100) is a false alarm. The model should support a human operator, not replace one.
 
-### Contributions
-
-| Member | Repository record |
-|---|---|
-| Mohamed Metwally | Added dataset sampling and preprocessing, the notebook's data loading and CNN training, bundled checkpoints, and setup instructions. |
-| Jarod Chan | Added the model evaluation sections to the notebook. |
-| Giovanna Sanchirico | Tested and fine-tuned the classifier, verified the default checkpoint, and documented the test results and team progress. |
-
-### What remains
-
-- Review the military-versus-`neither` mistakes (13 military photos called `neither` with cropping) with the
-  Grad-CAM pictures, and collect more varied bird and drone photos.
-- Decide on data cleaning: a review flagged 376 military and bird/drone photos that aren't real photos of their
-  class (posters, satellite views, toys, ...); none were removed yet (see `tools/cleaning/`).
-- Evaluate the final model on a fresh labeled photo set.
-
-### Challenges encountered
+## Challenges encountered
 
 - **The model learned backgrounds.** Grad-CAM showed it often looked at the sky or the scene instead of the
   aircraft. Cropping around the object (found with a pretrained detector) raised bird and drone accuracy from
-  49 of 77 to 69 of 77.
+  49 of 77 to 69 of 77 on the old dataset (the `_before_cleanup` runs).
 - **Copies between the splits.** The original dataset's civilian val and test photos are copies of train photos,
-  which made earlier civilian scores (and the old 89.7% test accuracy) look better than they were. The civilian
-  photos were split again.
-- **Few bird and drone photos.** The training set has 616 `neither` photos and about 1,400 in each aircraft class.
+  which made early civilian scores (and an early 89.7% test accuracy) look better than they were. The civilian
+  photos were split again; bird bursts and video frames were deduplicated the same way.
+- **Few and messy bird and drone photos.** The `neither` class started with 616 training photos, compared with about 1,400 per
+  aircraft class, and many military photos were posters, groups of people or tiny aircraft. The photos were cleaned by eye and
+  rebalanced (2,000 military, 998 `neither`).
 - **Large airliners barely change when cropped**, so the background still affects the civilian mistakes.
+
+## Team contributions
+
+| Member | Repository record |
+|---|---|
+| Mohamed Metwally | Dataset sampling, the civilian re-split, object cropping and preprocessing, the notebook's data loading, CNN and training, the military rebalancing, the logistic-regression baseline, and the setup instructions. |
+| Jarod Chan | The model evaluation sections of the notebook (mistakes by type, filters, feature maps, Grad-CAM, confusion matrix with precision, recall and F1). |
+| Giovanna Sanchirico | Tested and fine-tuned the classifier, reviewed and cleaned the photos, added the extra bird and licensed drone photos, and documented the test results and team progress. |
 
 ## Good to know
 - **Cells marked `DEMO ONLY` or `CHECK ONLY`** only show what is happening. They are safe to skip.
-- `Summary.txt` is the team's earlier progress summary (about the old subset and its 89.7% model).
+- `Summary.txt` is the team's **earlier** progress summary (about an older dataset and its 89.7% model); the numbers in this README are the current ones.
 
 ## Troubleshooting
 | Problem | Fix |
 |---|---|
-| `NameError: name '...' is not defined` | A cell depends on an earlier one. Click **Run All** (or run the cells from the top). |
+| `NameError: name '...' is not defined` | A cell depends on an earlier one. Click **Run All** (or run the cells from the top). Section 12 needs section 11's results. |
 | Section 8 says `will TRAIN` instead of `will LOAD` | Your settings differ from the saved model's. Check `config.py` against the folder's `config.json`. |
 | A changed setting has no effect | Run the notebook's first code cell again (it reloads `config.py`). |
 | `dataset/boxes.csv is missing` | Run `python find_boxes.py` (needs `pip install transformers`), or set `CROP_TO_OBJECT = False`. |
@@ -197,13 +258,13 @@ convolutional blocks, and produces three class scores; cross-entropy and backpro
 ## Project files
 | File / folder | What it is |
 |---|---|
-| `main.ipynb` | the whole project: preprocessing, data loading, the CNN, training, evaluation |
+| `main.ipynb` | the whole project: preprocessing, data loading, the CNN, training, evaluation, baseline |
 | `config.py` | every setting, with a description |
 | `preprocess.py` | cuts, crops and resizes the photos in `dataset/` |
 | `find_boxes.py` | finds the object boxes for photos that don't have one (only if needed) |
-| `dataset/` | the 4,305 original photos in `<split>/<class>/` folders, plus `boxes.csv` |
-| `runs/` | the trained models (`best.pt`), their settings, history, plots and test results |
+| `dataset/` | the 4,693 original photos in `<split>/<class>/` folders, plus `boxes.csv` |
+| `runs/` | the trained models (`best.pt`), their settings, history, plots and test results; `baseline_logistic_regression/` has the baseline's |
 | `processed_data/` | made by section 4 from `dataset/`. Not in git |
-| `tools/` | how `dataset/` was made from the original dataset (not needed to use the project) |
+| `tools/` | how `dataset/` was made from the original dataset, and the data-cleaning rules (not needed to use the project) |
 | `requirements.txt` | the Python packages to install |
-| `Summary.txt` | earlier progress summary |
+| `Summary.txt` | earlier progress summary (outdated numbers) |

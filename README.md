@@ -213,18 +213,26 @@ by eye with the rules in [`tools/cleaning/DATA_CLEANING_RULES.md`](tools/cleanin
 Civilian and `neither` were now good, with more `neither` test photos to measure them on. But **military dropped to 80%**:
 26 military aircraft were called `neither`, the most dangerous mistake (a real aircraft ignored).
 
-**Step 4: 2,000 military photos and a stricter cleanup** (`runs/dataset_cropped_p30_m20__726a04`, the final model): **93.0%** test (437 of 470).
+**Step 4: 2,000 military photos and a stricter cleanup.**
 We needed high accuracy on military, so we raised the military photos to 2,000 (1,600 / 200 / 200) and cleaned more rigorously:
 we removed satellite images, aircraft that are far away or tiny, and photos with people, text or parachutes, and kept only photos of
 one large aircraft, so the model learns the aircraft and stops learning the scenes. For birds and drones we kept one photo per burst
-and per video, so near-identical frames can't be in both train and test. We also trained longer (100 epochs) with a lower learning rate (5e-4).
+and per video, so near-identical frames can't be in both train and test.
+
+Trained with the same learning rate as before (0.001, 100 epochs; `runs/dataset_cropped_p30_m20__97a9a4`), it reached **91.5%** test
+(430 of 470), but the **validation loss was very bouncy**: it jumped up and down from epoch to epoch, and early stopping ended the
+training at epoch 64 (best epoch 44) while the learning rate was still high. So we made the learning rate smaller: **0.0005**.
+
+**The final model** (`runs/dataset_cropped_p30_m20__726a04`, learning rate 0.0005): **93.0%** test (437 of 470), best epoch 72.
 
 | test | civilian | military | neither |
 |---|---|---|---|
 | right | 158 of 170 (93%) | 189 of 200 (94.5%) | 90 of 100 (90%) |
 | main mistake | 12 called military | 6 called `neither` | 10 called military |
 
-Military went from 80% to 94.5%, and military photos called `neither` dropped from 26 to 6, while civilian and `neither` stayed at about 90% or higher.
+With the smaller learning rate the validation loss still moves early on, but it settles once the cosine schedule has lowered the
+learning rate further (around epoch 70), and the best epoch comes after that. Compared with step 3, military went from 80% to 94.5%,
+and military photos called `neither` dropped from 26 to 6, while civilian and `neither` stayed at about 90% or higher.
 
 **Checks on the final dataset** (same photos and test set, one setting changed at a time):
 
@@ -235,7 +243,7 @@ Military went from 80% to 94.5%, and military photos called `neither` dropped fr
 | **`dataset_cropped_p30_m20__726a04`** (final) | cropped | 5e-4 | 91.5% | **93.0% (437 of 470)** |
 
 - **Cropping still helps on the clean data:** 89.4% → 91.5% (`neither` 86 → 90 of 100, military 176 → 182 of 200).
-- **The lower learning rate:** 91.5% → 93.0%, mostly fewer military photos called `neither` (13 → 6).
+- **The smaller learning rate:** 91.5% → 93.0%, mostly fewer military photos called `neither` (13 → 6).
 
 Each folder in `runs/` has the learning curves, the val and test confusion matrices, and `test_results.json`;
 `runs/baseline_logistic_regression/` has the baseline's results, its confusion matrix next to the CNN's, and its weights drawn as pictures.

@@ -9,7 +9,13 @@ original Hugging Face dataset, which is useful for the report or for building a 
 
 ## The result: `dataset/`
 
-4,305 original photos (unchanged: not cropped, not resized), sorted into folders:
+The scripts below made the **first version** of `dataset/`: 4,305 original photos. After that, the dataset was changed **by hand**,
+not with these scripts (see "Experimental design" in the main README):
+1. an **eye cleanup** with the rules in `cleaning/DATA_CLEANING_RULES.md`, and extra bird and drone photos from outside the original dataset;
+2. a **stricter cleanup and military rebalance**: military refilled to 2,000 photos of one large aircraft each, and only one photo kept per
+   bird burst and per video. The boxes of new photos were added with `find_boxes.py` in the project folder.
+
+The current `dataset/` has 4,693 original photos (unchanged: not cropped, not resized), sorted into folders:
 
 ```
 dataset/
@@ -20,9 +26,11 @@ dataset/
 
 | Split | military | civilian | neither (birds + drones) | total |
 |---|---|---|---|---|
-| train | 1,472 | 1,355 | 616 | 3,443 |
-| val | 184 | 170 | 77 | 431 |
-| test | 184 | 170 | 77 | 431 |
+| train | 1,600 | 1,355 | 798 | 3,753 |
+| val | 200 | 170 | 100 | 470 |
+| test | 200 | 170 | 100 | 470 |
+
+(The first version, made by the scripts: train 1,472 / 1,355 / 616, val and test 184 / 170 / 77.)
 
 The **folders** decide each photo's split and class. `boxes.csv` finds each photo's box by its file name
 (every file name is unique), so moving a photo to another folder keeps its box.
@@ -35,7 +43,7 @@ The **folders** decide each photo's split and class. `boxes.csv` finds each phot
 | `width`, `height` | the photo's size after the bottom 4% (watermark strip) is cut off: the box is measured on that |
 | `x0`, `y0`, `x1`, `y1` | the box: left, top, right, bottom, in pixels |
 | `score` | how sure the detector was (0-1) |
-| `fallback` | `True` if nothing was found: the box is then the whole photo (36 photos) |
+| `fallback` | `True` if nothing was found: the box is then the whole photo (10 photos) |
 
 To add boxes for photos added to `dataset/` later (or to remake a missing `boxes.csv`), use
 `find_boxes.py` in the **project folder**, not `detect_objects.py`: it works directly on `dataset/` and
@@ -92,10 +100,10 @@ the box, with some room around it.
 |---|---|---|
 | bottom strip cut off before detecting: `CROP_BOTTOM = 0.04` | `detect_objects.py` | `config.py` (`preprocess.py` cuts the same strip, so the boxes line up) |
 
-## `cleaning/`: a data-cleaning review that was NOT applied
+## `cleaning/`: the data-cleaning rules
 
-`cleaning/DATA_CLEANING_RULES.md` lists rules for removing photos that aren't real photos of the class
-(posters, satellite views, toys, wrong labels, duplicates, ...). `cleaning/exclusions_draft.csv` lists the
-376 military and bird/drone photos of the subset that a review flagged under those rules (none civilian).
-**None of them were removed**: `dataset/` still contains them. To remove them, delete those photos from
-`dataset/`, then set `FORCE_REPROCESS = True` and `FORCE_RETRAIN = True` in `config.py`, run the notebook once (it crops the photos again from scratch and trains a new model), then set both back to `False`. The new model replaces the old one in the same `runs/` folder: copy that folder first to keep it.
+`cleaning/DATA_CLEANING_RULES.md` lists the rules for removing photos that aren't real photos of their class
+(posters, satellite views, toys, wrong labels, duplicates, ...). They were written **before** the review and were
+used for the eye cleanup of `dataset/`. `cleaning/exclusions_draft.csv` is the first draft of that review on the
+4,305-photo version (376 military and bird/drone photos flagged); the photos were then reviewed again by hand,
+and the removals are already applied in `dataset/`.

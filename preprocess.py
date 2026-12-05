@@ -55,7 +55,7 @@ def read_boxes():
             f"{boxes_csv} is missing, so the photos can't be cropped around the object.\n"
             "Either:\n"
             "  - make the boxes:   pip install transformers\n"
-            "                      python find_boxes.py        (about 50 minutes for 4,305 photos)\n"
+            "                      python find_boxes.py        (about 50 minutes for all 4,693 photos)\n"
             "  - or don't crop:    set CROP_TO_OBJECT = False in config.py"
         )
     with open(boxes_csv) as f:

@@ -1,0 +1,4 @@
+# Extra packages for the dataset-building scripts only (the notebook doesn't need them).
+# Install on top of the main requirements:  pip install -r dataset_building/requirements.txt
+huggingface_hub   # download_original.py: downloads the original dataset
+transformers      # detect_objects.py: the Grounding DINO detector

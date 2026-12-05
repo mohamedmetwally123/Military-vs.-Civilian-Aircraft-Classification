@@ -8,11 +8,11 @@ byte-for-byte copy of an image in train/. So there are only 1,695 different
 civilian photos, all of them in train/. This script splits those 1,695 photos
 so that each photo is in exactly one split.
 
-Nothing is moved or deleted. The result is a list: tools/civilian_split.csv,
+Nothing is moved or deleted. The result is a list: dataset_building/civilian_split.csv,
 which make_subset.py uses.
 
 Usage (from the project folder):
-    python tools/split_civilian.py
+    python dataset_building/split_civilian.py
 """
 
 import csv
@@ -27,15 +27,15 @@ from PIL import Image
 # Settings
 # ---------------------------------------------------------------------------
 
-# The unzipped original dataset (see tools/download_original.py)
+# The unzipped original dataset (see dataset_building/download_original.py)
 RAW_DIR = "data/raw/dataset"
 
 # Photos listed here are left out (data cleaning). None = leave nothing out.
 # (It lists no civilian photos, so it changes nothing; kept so the split can be repeated exactly.)
-EXCLUSIONS_CSV = "tools/cleaning/exclusions_draft.csv"
+EXCLUSIONS_CSV = "dataset_building/cleaning/exclusions_draft.csv"
 
 # Where the split is saved (make_subset.py reads it)
-CIVILIAN_SPLIT_CSV = "tools/civilian_split.csv"
+CIVILIAN_SPLIT_CSV = "dataset_building/civilian_split.csv"
 
 # Share of the photos in each split, and the random seed (the same as make_subset.py)
 SPLIT_RATIOS = {"train": 0.8, "val": 0.1, "test": 0.1}

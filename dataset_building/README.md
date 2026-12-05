@@ -1,6 +1,9 @@
-# tools/: how `dataset/` was made
+# dataset_building/: how `dataset/` was made
 
-**You don't need anything in this folder to use the project.** The notebook only uses `dataset/`,
+> **Not used when you run the project.** Nothing in `main.ipynb`, `config.py` or `preprocess.py` uses this folder.
+> It is kept only as a record of how `dataset/` was built, so the dataset can be explained and rebuilt.
+
+The notebook only uses `dataset/`,
 which is already in the repo. These scripts show (and can repeat) how `dataset/` was built from the
 original Hugging Face dataset, which is useful for the report or for building a different dataset.
 
@@ -40,18 +43,18 @@ only does the photos that don't have a box yet.
 
 ## How it was made (in this order)
 
-All commands are run from the **project folder**, e.g. `python tools/make_subset.py`.
+All commands are run from the **project folder**, e.g. `python dataset_building/make_subset.py`.
 Each script's settings are at its top.
 
 | Step | Script | What it does | Output | Time |
 |---|---|---|---|---|
 | 1 | `download_original.py` | downloads the original dataset (about 18,000 military + 1,695 civilian + 770 bird/drone photos) from [Hugging Face](https://huggingface.co/datasets/Ahnuf/Military_Aircraft_Detection_Classification_Image_Dataset) and unzips it | `data/raw/dataset/` (2.8 GB) | 10-30 min |
-| 2 | `split_civilian.py` | makes a new train/val/test split for the civilian photos (see below) | `tools/civilian_split.csv` | seconds |
+| 2 | `split_civilian.py` | makes a new train/val/test split for the civilian photos (see below) | `dataset_building/civilian_split.csv` | seconds |
 | 3 | `make_subset.py` | picks the photos: 1,840 military and 770 birds/drones at random (seed 42), keeping the dataset's own split; then adds the 1,695 civilian photos with the split from step 2 | `data/subsets/subset_4305_8ef39b.csv` (a list: path, class, split) | seconds |
 | 4 | `detect_objects.py` | finds the aircraft / bird / drone in every photo of the subset with Grounding DINO | `data/boxes/subset_4305_8ef39b.csv` | ~50 min on a Mac GPU |
 | 5 | `build_dataset.py` | copies the photos, unchanged, to `dataset/<split>/<class>/` and writes `dataset/boxes.csv` | `dataset/` | ~1 min |
 
-Steps 1 and 4 need extra packages: `pip install -r tools/requirements.txt`.
+Steps 1 and 4 need extra packages: `pip install -r dataset_building/requirements.txt`.
 
 ### Labels: from the file names
 

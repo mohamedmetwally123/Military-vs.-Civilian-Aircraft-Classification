@@ -6,7 +6,7 @@ The CSV lists, for every chosen image: its file path, its label, and its split.
 No images are copied - the CSV just points to the images in data/raw/dataset/.
 
 Usage (from the project folder):
-    python tools/make_subset.py
+    python dataset_building/make_subset.py
 """
 
 import csv
@@ -19,7 +19,7 @@ import random
 # Settings (these made dataset/; change them only to make a different subset)
 # ---------------------------------------------------------------------------
 
-# The unzipped original dataset (see tools/download_original.py)
+# The unzipped original dataset (see dataset_building/download_original.py)
 RAW_DIR = "data/raw/dataset"
 
 # Where the subset list (CSV) is saved
@@ -43,7 +43,7 @@ EXCLUDE_AUG = True
 
 # The civilian split made by split_civilian.py (None = the old random civilian picks,
 # which include the copies between train/val/test)
-CIVILIAN_SPLIT_CSV = "tools/civilian_split.csv"
+CIVILIAN_SPLIT_CSV = "dataset_building/civilian_split.csv"
 
 # True = make the subset again even if its CSV already exists
 FORCE_REBUILD_SUBSET = False

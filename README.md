@@ -287,8 +287,6 @@ With the default `config.py`, Run All should show:
   (Grounding DINO). On a new photo, the detector has to run first; if it misses the object or boxes the wrong thing, the CNN gets a bad crop.
 - **One source of photos.** Most photos come from one Hugging Face dataset of mostly clear, daytime, web photos. Night, infrared,
   heavy weather, motion blur or a different camera were not tested.
-- **The bird/drone breakdown in section 11 is incomplete.** It finds birds and drones by their file names (`bg_birds`, `bg_drones`),
-  which covers 51 of the 100 `neither` test photos; the photos added later have other names. The overall `neither` score (90 of 100) covers all of them.
 - **Tactical meaning.** A military aircraft called `neither` (6 of 200) is the most dangerous mistake: a real aircraft would be ignored.
   A bird called military (10 of 100) is a false alarm. The model should support a human operator, not replace one.
 

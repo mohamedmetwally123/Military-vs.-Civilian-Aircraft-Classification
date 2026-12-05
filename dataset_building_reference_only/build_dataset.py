@@ -1,5 +1,5 @@
 """
-dataset_building/build_dataset.py
+dataset_building_reference_only/build_dataset.py
 
 Builds the dataset/ folder that the project uses, from the original Hugging Face
 dataset. You do NOT need to run this: dataset/ is already in the repo.
@@ -13,7 +13,7 @@ What it does:
        looked up by file name. preprocess.py uses it to crop around the object.
 
 Usage (from the project folder, with the original dataset in data/raw/dataset/):
-    python dataset_building/build_dataset.py
+    python dataset_building_reference_only/build_dataset.py
 """
 
 import csv
@@ -22,7 +22,7 @@ import os
 import shutil
 from collections import Counter
 
-# The subset list and its object boxes (both made by the scripts in dataset_building/)
+# The subset list and its object boxes (both made by the scripts in dataset_building_reference_only/)
 SUBSET_CSV = "data/subsets/subset_4305_8ef39b.csv"
 BOXES_CSV = "data/boxes/subset_4305_8ef39b.csv"
 

@@ -98,7 +98,7 @@ dataset/
 - **The civilian photos have their own split.** In the original dataset, every civilian photo in val/ and test/
   is an exact copy of one in train/, so the model would have been tested on photos it trained on. The 1,695
   *different* civilian photos were split again, so no civilian photo is in two splits.
-- **The photos were cleaned by eye** with the rules in [`dataset_building/cleaning/DATA_CLEANING_RULES.md`](dataset_building/cleaning/DATA_CLEANING_RULES.md),
+- **The photos were cleaned by eye** with the rules in [`dataset_building_reference_only/cleaning/DATA_CLEANING_RULES.md`](dataset_building_reference_only/cleaning/DATA_CLEANING_RULES.md),
   written before the review: no posters, drawings, satellite views, toys or wrong labels. Military photos were kept only if they show
   one large aircraft (no people, text, parachutes or far-away shots), then refilled to 2,000 and checked for copies across the splits.
   For birds and drones, only one photo of each bird burst and video was kept, so near-identical frames can't end up in train and test.
@@ -109,7 +109,7 @@ dataset/
   have one yet.
 
 How `dataset/` was first built from the full 2.9 GB original (the subset, the civilian split, the boxes) is in
-[`dataset_building/README.md`](dataset_building/README.md). **That folder is not used when you run the project**: it is only a record of how `dataset/` was made.
+[`dataset_building_reference_only/README.md`](dataset_building_reference_only/README.md). **That folder is not used when you run the project**: it is only a record of how `dataset/` was made.
 
 ## Settings: `config.py`
 
@@ -220,7 +220,7 @@ so we couldn't trust it.
 
 **Step 3: more `neither` photos and an eye cleanup** (`runs/archive/after_eye_cleanup`): **88.5%** test (422 of 477).
 We added bird and drone photos from outside the original dataset (including licensed drone photos), and reviewed the photos
-by eye with the rules in [`dataset_building/cleaning/DATA_CLEANING_RULES.md`](dataset_building/cleaning/DATA_CLEANING_RULES.md) (no posters, drawings, toys or wrong labels).
+by eye with the rules in [`dataset_building_reference_only/cleaning/DATA_CLEANING_RULES.md`](dataset_building_reference_only/cleaning/DATA_CLEANING_RULES.md) (no posters, drawings, toys or wrong labels).
 
 | test | civilian | military | neither |
 |---|---|---|---|
@@ -333,6 +333,6 @@ With the default `config.py`, Run All should show:
 | `dataset/` | the 4,693 original photos in `<split>/<class>/` folders, plus `boxes.csv` |
 | `runs/` | the trained models (`best.pt`), their settings, history, plots and test results; `baseline_logistic_regression/` has the baseline's, `archive/` the models on earlier versions of the dataset |
 | `processed_data/` | made by section 4 from `dataset/`. Not in git |
-| `dataset_building/` | **not used when running the project**: a record of how `dataset/` was made from the original dataset, and the data-cleaning rules |
+| `dataset_building_reference_only/` | **not used when running the project**: a record of how `dataset/` was made from the original dataset, and the data-cleaning rules |
 | `requirements.txt` | the Python packages to install |
 | `Summary_Checkpoint.txt` | earlier progress summary (outdated numbers) |

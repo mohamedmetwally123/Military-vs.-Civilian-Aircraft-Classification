@@ -12,8 +12,8 @@ box position is used: the label still comes from the subset CSV.
 The boxes are saved to data/boxes/<subset name>.csv and reused next time,
 because detection is slow (it is a big model).
 
-Usage (from the project folder; needs: pip install -r dataset_building/requirements.txt):
-    python dataset_building/detect_objects.py      (about 50 minutes for 4,305 photos on a Mac GPU)
+Usage (from the project folder; needs: pip install -r dataset_building_reference_only/requirements.txt):
+    python dataset_building_reference_only/detect_objects.py      (about 50 minutes for 4,305 photos on a Mac GPU)
 """
 
 import csv

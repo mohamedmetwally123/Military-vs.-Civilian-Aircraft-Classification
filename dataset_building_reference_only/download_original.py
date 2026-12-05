@@ -1,11 +1,11 @@
 """
-dataset_building/download_original.py
+dataset_building_reference_only/download_original.py
 
 Downloads the full original dataset from Hugging Face (about 2.9 GB) and unzips it
-to data/raw/dataset/. Only needed to REBUILD dataset/ (see dataset_building/README.md).
+to data/raw/dataset/. Only needed to REBUILD dataset/ (see dataset_building_reference_only/README.md).
 
-Usage (from the project folder; needs: pip install -r dataset_building/requirements.txt):
-    python dataset_building/download_original.py
+Usage (from the project folder; needs: pip install -r dataset_building_reference_only/requirements.txt):
+    python dataset_building_reference_only/download_original.py
 """
 
 import os

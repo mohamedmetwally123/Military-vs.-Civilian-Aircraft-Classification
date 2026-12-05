@@ -4,7 +4,7 @@
 # Processed photos: made from dataset/ by preprocess.py (notebook section 4)
 processed_data/
 
-# Only made by the scripts in dataset_building/ (original dataset, subset list, boxes)
+# Only made by the scripts in dataset_building_reference_only/ (original dataset, subset list, boxes)
 data/
 
 # Grad-CAM pictures: large and can be made again from the model

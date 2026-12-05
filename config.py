@@ -23,7 +23,7 @@ After changing a setting: in the notebook, run the first code cell again (it rel
 You never lose work by changing a setting: processed photos and trained models are saved in
 folders named after their settings. Change a setting back and the old one is reused.
 
-(The settings used to BUILD dataset/ are in the scripts in dataset_building/, see dataset_building/README.md.
+(The settings used to BUILD dataset/ are in the scripts in dataset_building_reference_only/, see dataset_building_reference_only/README.md.
  That folder is not used when you run the project.)
 """
 

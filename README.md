@@ -312,7 +312,7 @@ With the default `config.py`, Run All should show:
 
 ## Good to know
 - **Cells marked `DEMO ONLY` or `CHECK ONLY`** only show what is happening. They are safe to skip.
-- `Summary.txt` is the team's **earlier** progress summary (about an older dataset and its 89.7% model); the numbers in this README are the current ones.
+- `Summary_Checkpoint.txt` is the team's **earlier** progress summary (about an older dataset and its 89.7% model); the numbers in this README are the current ones.
 
 ## Troubleshooting
 | Problem | Fix |
@@ -335,4 +335,4 @@ With the default `config.py`, Run All should show:
 | `processed_data/` | made by section 4 from `dataset/`. Not in git |
 | `tools/` | how `dataset/` was made from the original dataset, and the data-cleaning rules (not needed to use the project) |
 | `requirements.txt` | the Python packages to install |
-| `Summary.txt` | earlier progress summary (outdated numbers) |
+| `Summary_Checkpoint.txt` | earlier progress summary (outdated numbers) |

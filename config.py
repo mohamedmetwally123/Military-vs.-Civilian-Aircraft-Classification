@@ -10,7 +10,8 @@ ALL the settings of the project, in one place, in the order the notebook uses th
     4. Model         the CNN's size                      (notebook section 7)
     5. Training      how the CNN learns                  (notebook section 8)
     6. Plots/checks  how many pictures the notebook shows (does not change the model)
-    7. Redo switches normally all False
+    7. Baseline      the simple model the CNN is compared with (notebook section 12)
+    8. Redo switches normally all False
 
 MOST PEOPLE ONLY CHANGE THESE:
     CROP_TO_OBJECT       crop around the aircraft/bird/drone (True) or use the whole photo (False)
@@ -181,7 +182,21 @@ UNSURE_BELOW = 0.60
 
 
 # =============================================================================
-# 7. REDO SWITCHES: normally all False.
+# 7. BASELINE (notebook section 12): a simple model to compare the CNN with.
+# Logistic regression on the raw pixels: no convolutions, no learned features.
+# =============================================================================
+
+# Each processed photo is shrunk to this size and flattened into one long row of numbers
+# (32 x 32 x 3 colors = 3,072 numbers per photo)
+BASELINE_IMAGE_SIZE = 32
+
+# The regularization strengths tried. The one with the best VAL accuracy is kept
+# (smaller C = stronger regularization = simpler model). The test set is used once, at the end.
+BASELINE_C_VALUES = [0.0001, 0.001, 0.01, 0.1, 1.0]
+
+
+# =============================================================================
+# 8. REDO SWITCHES: normally all False.
 # Everything is saved and reused. Set one to True to make that step again anyway, run the notebook
 # once, then set it back to False (otherwise it is redone on every run).
 # After deleting, moving or adding photos in dataset/: set FORCE_REPROCESS and FORCE_RETRAIN to True.
